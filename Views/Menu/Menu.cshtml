@@ -1,0 +1,209 @@
+﻿@{
+    ViewBag.Title = "Menu";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    ViewBag.BannerTitle = "Menu 🍽️";
+    ViewBag.BannerText = "Indulge in a variety of mouth-watering dishes made with fresh ingredients 🥦🍅 " +
+                "and bursting with flavor 🌶️! Whether you're craving something savory, spicy, or sweet 🍰, " +
+                "we have the perfect meal for you 😋. Explore our menu and treat yourself to an unforgettable dining experience ✨!";
+    ViewBag.BannerButtonMessage = " Explore now!";
+
+    ViewBag.BannerButtonNavTo = "#menu";
+
+    ViewBag.ControllerName = ViewContext.RouteData.Values["controller"].ToString();
+    ViewBag.ActionName = ViewContext.RouteData.Values["action"].ToString();
+}
+
+
+<section id="menu" class="main-section">
+    <div class="container">
+        <div class="section-title">
+            <h2>OUR MENU</h2>
+            <p>Check our <span class="description-title">Yummy Menu</span></p>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="meals-or-drinks-option">
+            <div class="inner-wrapper">
+                <div class="option chose" option-for="meals">
+                    <span class="icon-wrapper">
+                        <i class="fa-solid fa-utensils"></i>
+                    </span>
+                    <span>Meals</span>
+                </div>
+
+                <div class="option" option-for="drinks">
+                    <span class="icon-wrapper">
+                        <i class="fa-solid fa-martini-glass-citrus"></i>
+                    </span>
+                    <span>Drinks</span>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- Meals -->
+        <div class="meals-wrapper show-option" id="meals-wrapper">
+            <ul class="period-list">
+                <li>
+                    <a href="javascript:void(0)" data-filter="starter">
+                        <span><i class="fa-solid fa-cookie"></i></span> Starters
+                    </a>
+                </li>
+                <li>
+                    <a href="javascript:void(0)" data-filter="breakfast">
+                        <span><i class="fa-solid fa-burger"></i></span> Breakfast
+                    </a>
+                </li>
+                <li>
+                    <a href="javascript:void(0)" data-filter="lunch">
+                        <span><i class="fa-solid fa-bacon"></i></span> Lunch
+                    </a>
+                </li>
+                <li>
+                    <a href="javascript:void(0)" data-filter="dinner">
+                        <span><i class="fa-solid fa-utensils"></i></span> Dinner
+                    </a>
+                </li>
+
+                <li class="dropdown-category">
+                    <span id="filter-category">
+                        <span><i class="fa-solid fa-filter"></i></span>
+                    </span>
+
+                    <ul id="category-list">
+                        <li>
+                            <a href="javascript:void(0)" category-filter="Vietnamese" class="active"> <span>🥢</span> Vietnamese <span>🍲</span></a>
+                        </li>
+                        <li>
+                            <a href="javascript:void(0)" category-filter="European"> <span>🍝</span> European <span>🍷</span></a>
+                        </li>
+                        <li>
+                            <a href="javascript:void(0)" category-filter="Chinese"> <span>🥟</span> Chinese <span>🍚</span></a>
+                        </li>
+                        <li>
+                            <a href="javascript:void(0)" category-filter="Japanese"> <span>🍱</span> Japanese <span>🍜</span></a>
+                        </li>
+                        <li>
+                            <a href="javascript:void(0)" category-filter="Vegetarian"> <span>🥗</span> Vegetarian <span>🍅</span></a>
+                        </li>
+                    </ul>
+
+                </li>
+            </ul>
+
+            <div class="meals-display">
+                <div class="row gy-4"></div>
+            </div>
+
+            <div id="pagination-wrapper">
+
+                <div id="pagination" class="pagination"></div>
+
+                <div class="pageSize-wrapper">
+                    <label for="pageSizeSelect">items per page</label>
+                    <select id="pageSizeSelect" onchange="loadMeals()">
+                        <option value="6" selected>6</option>
+                        <option value="12">12</option>
+                        <option value="24">24</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <!-- Drinks -->
+        <div id="drinks-wrapper" class="drinks-wrapper">
+            <ul class="type-list">
+                <li>
+                    <a href="javascript:void(0)" class="active" data-filter="no-alco">
+                        <span><i class="fa-solid fa-mug-hot"></i></span> Non-Alcoholic
+                    </a>
+                </li>
+                <li>
+                    <a href="javascript:void(0)" data-filter="alco">
+                        <span><i class="fa-solid fa-wine-glass"></i></span> Alcoholic
+                    </a>
+                </li>
+            </ul>
+
+            <div class="drinks-display">
+
+                <ul class="no-alco-category">
+                    <li>
+                        <a href="javascript:void(0)" category-filter="juice">Juice</a>
+                    </li>
+                    <li>
+                        <a href="javascript:void(0)" category-filter="smoothie">Smoothie</a>
+                    </li>
+                    <li>
+                        <a href="javascript:void(0)" category-filter="coffee">Coffee</a>
+                    </li>
+                    <li>
+                        <a href="javascript:void(0)" category-filter="tea">Tea</a>
+                    </li>
+                    <li>
+                        <a href="javascript:void(0)" category-filter="soda">Soda</a>
+                    </li>
+                    <li>
+                        <a href="javascript:void(0)" category-filter="water">Water</a>
+                    </li>
+                    <li>
+                        <a href="javascript:void(0)" category-filter="milk">Milk</a>
+                    </li>
+                </ul>
+
+                <ul class="alco-category">
+                    <li>
+                        <a href="javascript:void(0)" category-filter="bear">Bear</a>
+                    </li>
+                    <li>
+                        <a href="javascript:void(0)" category-filter="cocktail">Cocktail</a>
+                    </li>
+                    <li>
+                        <a href="javascript:void(0)" category-filter="spirits">Spirits</a>
+                    </li>
+                    <li>
+                        <a href="javascript:void(0)" category-filter="wine">Wine</a>
+                    </li>
+                </ul>
+
+                <div class="drinks-show" id="drinks-show">
+                    <div class="row gy-4"></div>
+                </div>
+
+
+                <div id="pagination-wrapper">
+
+                    <div id="pagination" class="pagination"></div>
+
+                    <div class="pageSize-wrapper">
+                        <label for="pageSizeSelect">items per page</label>
+                        <select id="drinksPageSizeSelect" onchange="loadDrinks()">
+                            <option value="6" selected>6</option>
+                            <option value="12">12</option>
+                            <option value="24">24</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<div id="addCartMessageWrapper">
+    <div id="addCartMessage">
+        <div class="icon-wrapper">
+            <i class="fa-solid fa-circle-check"></i>
+        </div>
+        <p>
+            
+        </p>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/Scripts/menuSection.js"></script>
+}
+

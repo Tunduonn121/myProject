@@ -1,0 +1,206 @@
+﻿@model IEnumerable<myProject.Models.FeedBack>
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    ViewBag.BannerTitle = "🍽️ Enjoy Your Healthy Delicious Food 😋";
+    ViewBag.BannerText = "🌿 Savor the finest flavors crafted by our expert chefs using fresh, organic ingredients.";
+    ViewBag.BannerButtonMessage = "Book a Table";
+
+    ViewBag.ControllerName = ViewContext.RouteData.Values["controller"].ToString();
+    ViewBag.ActionName = ViewContext.RouteData.Values["action"].ToString();
+    ViewBag.BannerButtonNavTo = Url.Action("BookingTableForm", "BookingTable");
+}
+
+<section class="main-section about-section" id="about" style="padding: 68px 0">
+    <div class="container">
+        <div class="section-title" data-aos="fade-up">
+            <h2>About Us</h2>
+            <p>What <span class="description-title">About Us</span> </p>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="row gy-4">
+            <div class="col-lg-7" data-aos="fade-right" data-aos-delay="100">
+                <img src="~/Content/images/commonView/about.jpg" />
+            </div>
+
+            <div class="col-lg-5 about-content">
+                <p class="about-desc" data-aos="fade-left" data-aos-delay="200">
+                    At Bfood, we believe that dining is more than just a meal – it's an experience.
+                    Our passion for exquisite flavors, fresh ingredients, and exceptional service
+                    creates the perfect atmosphere for you to enjoy every moment.
+                </p>
+
+                <ul class="about-list" data-aos="fade-left" data-aos-delay="300">
+                    <li>
+                        <i class="fa-solid fa-circle-check"></i> <span>Fresh, high-quality ingredients for an unforgettable taste.</span>
+                    </li>
+                    <li>
+                        <i class="fa-solid fa-circle-check"></i> <span> A cozy and elegant ambiance for the perfect dining experience.</span>
+                    </li>
+                    <li>
+                        <i class="fa-solid fa-circle-check"></i> <span>A talented team of chefs dedicated to crafting delicious and unique dishes.</span>
+                    </li>
+                </ul>
+
+                <p data-aos="fade-left" data-aos-delay="400">
+                    Whether you're here for a casual meal, a special celebration, or a private event, we are committed to making your visit truly special.
+                    <br />
+                    Come and enjoy a delightful culinary journey with us!
+                </p>
+
+                @Html.ActionLink("More About Us", "About", "", new { @class = "red-btn", data_aos = "fade-left", data_aos_delay = "450" })
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="feedback" class="feedback-section main-section">
+    <div class="container">
+        <div class="section-title" data-aos="fade-up">
+            <h2>TESTIMONIALS</h2>
+            <p>What Are They <span class="description-title">Saying About Us</span></p>
+
+            <ul class="interact-list">
+                <li>
+                    <a href="@Url.Action("FeedBack", "User")">
+                        <i class="fa-solid fa-pen-to-square"></i>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="container" data-aos="fade-up" data-aos-delay="100">
+        <div class="swiper">
+            <div class="swiper-wrapper">
+                 @foreach(var item in Model)
+                {
+                     <div class="swiper-slide">
+                         <div class="testimonial-item">
+                             <div class="row gy-4 justify-content-center">
+                                 <div class="col-lg-6">
+                                     <div class="feedback-content">
+                                         <p>
+                                             <i class="fa-solid fa-quote-left"></i>&nbsp
+                                             <span>
+                                                 @item.Comment
+                                             </span>&nbsp
+                                             <i class="fa-solid fa-quote-right"></i>
+                                         </p>
+                                         <h3>
+                                             @item.Customer.CustomerName
+                                         </h3>
+
+                                         <div class="start-rating d-flex">
+                                             @if (item.Rating > 0)
+                                             {
+                                                 for (int s = 1; s <= item.Rating; ++s)
+                                                 {
+                                                     <i class="fa-solid fa-star good"></i>
+                                                 }
+                                             }
+                                         </div>
+                                     </div>
+                                 </div>
+
+                                 <div class="col-lg-2 text-center">
+                                     <div class="customer-cover-wrapper">
+                                         @if (item.Customer.CustomerCover == null || item.Customer.CustomerCover == "")
+                                         {
+                                             <img src="~/Content/images/customers/unknownUserCover.jpg" />
+                                         }
+                                         else
+                                         {
+                                             <img src="@Url.Content(item.Customer.CustomerCover)" />
+                                         }
+                                     </div>
+                                 </div>
+                                 @if (Session["User"] != null && Session["Role"] as string == "Admin")
+                                 {
+                                 <div class="remove-btn-wrapper">
+                                     <a href="@Url.Action("DeleteFeedBack", "User", new {@id = item.FeedBackID})" class="remove-btn">
+                                         <i class="fa-solid fa-trash"></i>
+                                     </a>
+                                 </div>
+                                 }
+                             </div>
+                         </div>
+                     </div>
+                }
+            </div>
+            <div class="swiper-pagination"></div>
+        </div>
+    </div>
+</section>
+
+<section id="contact" class="main-section">
+    <div class="container">
+        <div class="section-title" data-aos="fade-up">
+            <h2>Contact</h2>
+            <p>Need Help? <span class="description-title">Contact Us</span></p>
+        </div>
+    </div>
+
+    <div class="container">
+
+        <div class="map-wrapper" data-aos="fade-up" data-aos-delay="100">
+            <iframe class="restaurant-map" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3919.2063958482404!2d106.6025754758688!3d10.795498358839925!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31752b8ab6992799%3A0x3e65d009f2eca48a!2zMTY3IMSQLiBT4buRIDEyLCBCw6xuaCBIxrBuZyBIb8OgLCBCw6xuaCBUw6JuLCBI4buTIENow60gTWluaCwgVmlldG5hbQ!5e0!3m2!1sen!2s!4v1743046849815!5m2!1sen!2s" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+
+
+        <div class="row gy-4">
+            <div class="col-md-6">
+                <div class="info-item d-flex align-items-center" data-aos="fade-up" data-aos-delay="200">
+                    <i class="fa-solid fa-location-dot"></i>
+
+                    <div>
+                        <h3>Address</h3>
+                        <p>167/24, 12 street Ho Chi Minh City</p>
+                    </div>
+
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="info-item d-flex align-items-center" data-aos="fade-up" data-aos-delay="200">
+                    <i class="fa-solid fa-phone"></i>
+
+                    <div>
+                        <h3>Call Us</h3>
+                        <p>+84 932612531</p>
+                    </div>
+
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="info-item d-flex align-items-center" data-aos="fade-up" data-aos-delay="200">
+                    <i class="fa-solid fa-envelope"></i>
+
+                    <div>
+                        <h3>Email Us</h3>
+                        <p>Bfood@gmail.com</p>
+                    </div>
+
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="info-item d-flex align-items-center" data-aos="fade-up" data-aos-delay="200">
+                    <i class="fa-solid fa-clock"></i>
+
+                    <div>
+                        <h3>Opening Hours</h3>
+                        <p><strong>Every day: </strong> 5AM - 12PM</p>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+@section Scripts {
+    <script src="~/Scripts/index.js"></script>
+}
+

@@ -1,0 +1,147 @@
+﻿@{
+    ViewBag.Title = "Favorite";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    ViewBag.BannerTitle = "💖 Your Favorite List!";
+    ViewBag.BannerText = "✨ Keep track of your favorite dishes and order them anytime you like! 🍽️" +
+    "🔥 With just one click, add them to your cart and enjoy the meals you love most! 😋";
+
+    ViewBag.BannerButtonMessage = "Let see your favorite!!!";
+    ViewBag.BannerButtonNavTo = "#favorite";
+
+    ViewBag.ControllerName = ViewContext.RouteData.Values["controller"].ToString();
+    ViewBag.ActionName = ViewContext.RouteData.Values["action"].ToString();
+}
+
+<link rel="stylesheet" href="~/Content/favorite.css" />
+
+<section id="favorite" class="favorite-section main-section">
+    
+    <div class="container">
+        
+        <div class="favorite-content-wrapper">
+            
+            @*<aside class="filter-items-wrapper">
+                <h3>Filters</h3>
+                <hr />
+                <ul>
+                    <li data-item-type="default">Default</li>
+                    <li class="dropdown-click" data-item-type="foods" id="mealsBlock">
+                        <h4>Meals <span><i class="fa-solid fa-chevron-down"></i></span></h4>
+                        <ul class="child-list">
+                            <li class="filter-item" data-item-type="meals">All meals</li>
+                            <li class="dropdown">
+                                <p class="main-title-filter">By Period Meals <span>or</span> Type</p>
+                                <ul>
+                                    <li class="filter-item" data-product-type="starters">Starters</li>
+                                    <li class="filter-item" data-product-type="breakfast">Breakfast</li>
+                                    <li class="filter-item" data-product-type="lunch">Lunch</li>
+                                    <li class="filter-item" data-product-type="dinner">Dinner</li>
+                                </ul>
+                            </li>
+                            <li class="dropdown">
+                                <p class="main-title-filter">By Country <span>or</span> Category</p>
+                                <ul>
+                                    <li class="filter-item" data-product-category="Vietnamese">Vietnamese foods</li>
+                                    <li class="filter-item" data-product-category="European">European foods</li>
+                                    <li class="filter-item" data-product-category="Chinese">Chinese foods</li>
+                                    <li class="filter-item" data-product-category="Japanese">Japanese foods</li>
+                                    <li class="filter-item" data-product-category="Vegetarian">Vegetarian foods</li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </li>
+                    <li class="dropdown-click" data-type="drinks" id="drinksBlock">
+                        <h4>Drinks <span><i class="fa-solid fa-chevron-down"></i></span></h4>
+                        <ul class="child-list">
+                            <li data-item-type="drinks">All drinks</li>
+                            <li class="dropdown">
+                                <p class="main-title-filter">Non-alcoholic</p>
+                                <ul>
+                                    <li data-filter="juice">Juices</li>
+                                    <li data-filter="smoothie">Smoothie</li>
+                                    <li data-filter="coffee">Coffee</li>
+                                    <li data-filter="tea">Tea</li>
+                                    <li data-filter="soda">Soda</li>
+                                    <li data-filter="water">Water</li>
+                                    <li data-filter="milk">Milk</li>
+                                </ul>
+                            </li>
+                            <li class="dropdown">
+                                <p class="main-title-filter">Alcoholic</p>
+                                <ul>
+                                    <li data-filter="bear">Bear</li>
+                                    <li data-filter="wine">Wine</li>
+                                    <li data-filter="cocktail">Cocktail</li>
+                                    <li data-filter="spirits">Spirits</li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </li>
+                </ul>
+            </aside>*@
+
+            <div class="favorite-items-wrapper">
+
+                <div class="title-items">
+                    <div class="product-name">Product</div>
+                    <div class="unit-price">Unit Price</div>
+                    <div class="action">Action</div>
+                </div>
+
+                @*<div class="action-all">
+                    <div class="action-wrapper">
+                        <a href="javascript:void(0)">Add All To Cart</a>
+                        <a href="javascript:void(0)">Remove All</a>
+                    </div>
+                </div>*@
+
+                @*<div id="itemsWrapper"></div>*@
+
+                <div id="favoriteItemsWrapper">
+                    <div id="itemsWrapper"></div>
+                </div>
+                <div class="action-all">
+                    <div class="number-of-product">
+                        Total product: <span class="num">0</span>
+                    </div>
+                    <div class="action-wrapper">
+                        <a href="javascript:void(0)" onclick="addAllToCart()">Add All To Cart</a>
+                        <a href="javascript:void(0)" onclick="removeAll()">Remove All</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+<div id="ensureRemove">
+
+    <div class="ensure-content">
+        <p class="ensure-message">
+            Are you sure you want to remove this item from your favorite list?
+        </p>
+
+        <div class="ensure-btn-wrapper">
+            <button data-ensure="false" class="red-btn">Get Back</button>
+            <button data-ensure="true" class="red-btn">Yes</button>
+        </div>
+    </div>
+</div>
+
+<div id="addCartMessageWrapper">
+    <div id="addCartMessage">
+        <div class="icon-wrapper">
+            <i class="fa-solid fa-circle-check"></i>
+        </div>
+        <p>
+
+        </p>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/Scripts/favorite.js"></script>
+}

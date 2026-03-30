@@ -1,0 +1,335 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewBag.Title - BFood Restaurant</title>
+    <link rel="icon" type="image/jpeg" href="@Url.Content("~/Content/images/mainBFoodLogo.ico")" />
+    <!-- Link to get icon from Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.6/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-4Q6Gf2aSP4eDXB8Miphtr37CMZZQ5oXLH2yaXMJ2w8e2ZtHTl7GptT4jmndRuHDT" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+    @* Link icon from google font *@
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@48,400,1,0"
+          rel="stylesheet">
+
+    <!-- Link to get AOS animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <!-- Link to get Swiper animation -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+
+    @Styles.Render("~/Content/css")
+    @Scripts.Render("~/bundles/modernizr")
+</head>
+<body>
+
+    <!-- Preloader page -->
+    <div id="preloader-wrapper">
+        <div class="preloader-icon">
+            <div>
+                <i class="fa-solid fa-utensils"></i>
+            </div>
+        </div>
+    </div>
+    <!-- End of reloader page -->
+    <!-- Header section -->
+    <header id="header" class=" header d-flex align-items-center sticky-top">
+        <div class="container d-flex align-items-center justify-content-between">
+
+            @{
+                string currentAction = ViewBag.ActionName as string ?? "Index";
+            }
+
+            @if (currentAction == "Index")
+            {
+                <a href="#" class="logo d-flex">
+                    <h1 class="sitename">BFOOD</h1>
+                    <span>.</span>
+                </a>
+            }
+            else
+            {
+                <a href="@Url.Action("Index", "Restaurant")" class="logo d-flex">
+                    <h1 class="sitename">BFOOD</h1>
+                    <span>.</span>
+                </a>
+            }
+
+            <nav class="navmenu" id="navmenu">
+                <ul>
+                    <li>
+                        @if (currentAction == "Index")
+                        {
+                            <a href="#hero" class="active" data-page="Index">Home</a>
+                        }
+                        else
+                        {
+                            <a href="@Url.Action("Index", "Restaurant")">Home</a>
+                        }
+                    </li>
+                    <li>
+                        @if (currentAction == "Index")
+                        {
+                            <a href="#about">About</a>
+                        }
+                        else
+                        {
+                            <a href="@Url.Action("About", "Restaurant")" data-page="About">About</a>
+                        }
+                    </li>
+                    <li><a href="@Url.Action("Menu", "Menu")" data-page="Menu">Menu</a></li>
+                    @*<li><a href="@Url.Action("Event", "Event")" data-page="Event">Events</a></li>*@
+                    <li>
+                        @if (currentAction == "Index")
+                        {
+                            <a href="#feedback">Feedbacks</a>
+                        }
+                        else
+                        {
+                            <a href="@Url.Action("Index", "Restaurant")#feedback" data-page="Index" data-section="feedback">Feedbacks</a>
+                        }
+                    </li>
+                    <li>
+                        @if (currentAction == "Index")
+                        {
+                            <a href="#contact">Contact</a>
+                        }
+                        else
+                        {
+                            <a href="@Url.Action("Index", "Restaurant")#contact" data-page="Index" data-section="contact">Contact</a>
+                        }
+                    </li>
+                </ul>
+            </nav>
+
+            <ul class="act-nav d-flex align-items-center">
+                <li>
+                    <div class="circle-wrapper favorite-circle">
+                        <a href="@Url.Action("Favorite", "Favorite")" style="color: inherit;">
+                            <i class="fa-solid fa-heart"></i>
+                        </a>
+                        <div class="display-number-favorite">
+
+                        </div>
+                    </div>
+                </li>
+                <li>
+                    <div class="circle-wrapper">
+                        <a href="@Url.Action("Cart", "Cart")" style="color: inherit;">
+                            <i class="fa-solid fa-cart-shopping"></i>
+                        </a>
+                        <div class="display-number">
+                            
+                        </div>
+                    </div>
+                </li>
+                <li class="parent">
+                    <div class="circle-wrapper" style="overflow: hidden;">
+                        @*<i class="fa-solid fa-user"></i>*@
+                        @if (Session["User"] != null)
+                        {
+                            var user = (myProject.Models.Customer)Session["User"];
+                            string coverUrl = user.CustomerCover;
+                            if (coverUrl == null || coverUrl == "")
+                            {
+                                <a href="/CustomerAccount/Account/Profile">
+                                    <img class="customer-cover" src="~/Content/images/customers/unknownUserCover.jpg" />
+                                </a>
+                            }
+                            else
+                            {
+                                <a href="/CustomerAccount/Account/Profile">
+                                    <img class="customer-cover" src="@Url.Content(coverUrl)" />
+                                </a>
+                            }
+                        }
+                        else
+                        {
+                            <a href="@Url.Action("Login", "User")" style="color: inherit;">
+                                <i class="fa-solid fa-user"></i>
+                            </a>
+                        }
+                    </div>
+
+                    @if (Session["User"] == null && Session["Guest"] == null)
+                    {
+                        <ul class="drop-down">
+                            <li>
+                                @Html.ActionLink("Register", "Register", "User", "", new { @id = "registerPage" })
+                                <hr />
+                            </li>
+                            <li>
+                                @Html.ActionLink("Login", "Login", "User", "", new { @id = "loginPage" })
+                            </li>
+                        </ul>
+                    }
+                    else
+                    {
+                        if (Session["User"] != null)
+                        {
+                            var user = (myProject.Models.Customer)Session["User"];
+                            <ul class="drop-down">
+                                <li>
+                                    <div>
+                                        <h2>Hello</h2>
+                                        <p><span class="desc-title">@(!string.IsNullOrEmpty(user.CustomerName) ? user.CustomerName : "There")</span></p>
+                                    </div>
+                                    <hr />
+                                </li>
+                                <li>
+                                    @*@Html.ActionLink("My Account", "Account", "CustomerAccount", "Profile", new { @id = "accountPage" })*@
+                                    <a href="/CustomerAccount/Account/Profile" id="accountPage">My Account</a>
+                                </li>
+                                <li>
+                                    @Html.ActionLink("Sign Out", "SignOut", "User")
+                                </li>
+                            </ul>
+                        }
+                        else if (Session["Guest"] != null)
+                        {
+                            var guest = Session["Guest"] as Dictionary<string, string>;
+                            <ul class="drop-down">
+                                <li>
+                                    <div>
+                                        <h2>Hello, Guest</h2>
+                                        <p><span class="desc-title">@(guest["Phone"])</span></p>
+                                    </div>
+                                    <hr />
+                                </li>
+
+                                <li>
+                                    @Html.ActionLink("Register", "Register", "User", "", new { @id = "registerPage" })
+                                    
+                                </li>
+                                <li>
+                                    @Html.ActionLink("Login", "Login", "User", "", new { @id = "loginPage" })
+                                </li>
+                            </ul>
+                        }
+                    }
+                </li>
+                <li>
+                    <div class="circle-wrapper">
+                        <a href="@Url.Action("BookingTableForm", "BookingTable")" style="color: inherit;">
+                            <i class="fa-solid fa-utensils"></i>
+                        </a>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </header>
+    <!-- End of header section -->
+    <!-- Main section -->
+    <main>
+        <section class="banner hide-banner light-background" id="hero">
+            <div class="container">
+                <div class="row gy-4 justify-content-center justify-content-lg-between align-items-center">
+                    <div class="col-lg-5 order-2 order-lg-1 d-flex flex-column justify-content-center banner-text-wrapper">
+                        <h1 data-aos="fade-up">@ViewBag.BannerTitle</h1>
+                        <p data-aos="fade-up" data-aos-delay="100">
+                            @ViewBag.BannerText
+                        </p>
+
+                        @if (ViewBag.BannerButtonMessage != "")
+                        {
+                            <a href="@ViewBag.BannerButtonNavTo" class="red-btn booking-btn" data-aos="fade-up" data-aos-delay="200">
+                                @ViewBag.BannerButtonMessage
+                            </a>
+                        }
+                    </div>
+
+                    <div class="col-lg-5 order-2 order-lg-1 d-flex flex-column justify-content-center banner-image-wrapper" data-aos="zoom-in">
+                        <img src="~/Content/images/commonView/hero-img.png" />
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- Cart section -->
+        
+
+
+        @RenderBody()
+        @Html.Partial("_Chatbot")
+    </main>
+    <!-- End of main section -->
+    <!-- Footer section -->
+    <footer>
+        <div class="container">
+            <div class="row gy-3">
+                <div class="col-lg-3 col-md-6 d-flex">
+                    <i class="fa-solid fa-location-dot icon"></i>
+
+                    <div>
+                        <h4>Address</h4>
+                        <p>67/24, 12 street</p>
+                        <p>Ho Chi Minh City</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 d-flex">
+                    <i class="fa-solid fa-phone icon"></i>
+
+                    <div class="Contact">
+                        <h4>Contact</h4>
+                        <p><strong>Phone:</strong> +84 932612531</p>
+                        <p><strong>Phone:</strong> +84 929431073</p>
+                        <p><strong>Email:</strong> BFood@gmail.com</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 d-flex">
+                    <i class="fa-solid fa-clock icon"></i>
+
+                    <div>
+                        <h4>Opening Hours</h4>
+                        <p><strong>Every day: </strong> 6AM - 11PM</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 d-flex">
+                    <div class="address">
+                        <h4>Follow Us</h4>
+
+                        <div class="social-list d-flex">
+                            <a href="https://x.com/?lang=en" target="_blank"><i class="fa-brands fa-x-twitter"></i></a>
+                            <a href="https://www.facebook.com/profile.php?id=100027195722927&locale=vi_VN" target="_blank"><i class="fa-brands fa-facebook"></i></a>
+                            <a href="https://www.instagram.com/" target="_blank"><i class="fa-brands fa-instagram"></i></a>
+                            <a href="https://www.linkedin.com/" target="_blank"><i class="fa-brands fa-linkedin"></i></a>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="copyright text-center">
+                    <p>© <span>Copyright</span><strong class="px-1 sitename">BFood</strong> <span> All Rights Reserved</span></p>
+                    <p class="credit">
+                        Designed by <span>Bui Hoang Tung & Tran Van Son & Nguyen Tung Duong</span>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll to top button -->
+    <div id="scrollTopBtn">
+        <i class="fa-solid fa-arrow-up"></i>
+    </div>
+    <!-- End of scroll to top button -->
+
+    <!-- End of footer section -->
+    <!-- Link Emoji Mart script for emoji picker -->
+    <script src="https://cdn.jsdelivr.net/npm/emoji-mart@latest/dist/browser.js"></script>
+    <!-- Link JavaScript Bootstrap -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.6/dist/js/bootstrap.bundle.min.js" integrity="sha384-j1CDi7MgGQ12Z7Qab0qlWQ/Qqz24Gc6BM0thvEMVjHnfYGF0rmFCozFSxQBxwHKO" crossorigin="anonymous"></script>
+    <!-- Link JavaScript to get Animation on scroll -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+    <!-- Link JavaScript to get Swiper animation -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    @Scripts.Render("~/bundles/jquery")
+    @Scripts.Render("~/bundles/bootstrap")
+    <script src="~/Scripts/chatbot.js"></script>
+    <script src="~/Scripts/main.js"></script>
+    @RenderSection("scripts", required: false)
+</body>
+</html>

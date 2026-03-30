@@ -1,0 +1,179 @@
+﻿
+p {
+    margin: 0;
+}
+
+.no-scroll {
+    overflow: hidden;
+}
+
+#outerWrapper{
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background-color: color-mix(in srgb, var(--default-color), transparent 20%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.close-btn {
+    position: absolute;
+    top: 5%;
+    right: 1%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 2px;
+    border: 1px solid var(--white);
+    padding: 12px;
+    background-color: unset;
+    transition: all 0.3s;
+}
+
+.close-btn i {
+    color: var(--white);
+}
+
+.close-btn:hover {
+    transform: scale(1.06);
+}
+
+#deliveryInforContent {
+    height: 600px;
+    position: relative;
+    width: 500px;
+    overflow: auto;
+    display: flex;
+    flex-direction: column;
+    background-color: #fff;
+    border-radius: 2px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, .54);
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    padding: 24px;
+    display: block;
+}
+
+#deliveryInforContent .title {
+    border-bottom: 1px solid rgba(0, 0, 0, .09);
+    box-sizing: border-box;
+    font-size: 2rem;
+    font-weight: 500;
+    height: 56px;
+    line-height: 1.5rem;
+    display: flex;
+    align-items: center;
+    color: var(--default-color);
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+}
+
+#deliveryInforContent .content-item {
+    padding: 16px 0;
+    border-bottom: 1px solid rgba(0, 0, 0, .09);
+}
+
+#deliveryInforContent .content-item:last-child {
+    border-bottom: unset;
+}
+
+.cus-infor {
+    display: flex;
+    align-items: center;
+    margin-bottom: 4px;
+}
+
+.cus-infor .name-phone {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.cus-infor .name-phone .name {
+    color: var(--default-color);
+}
+
+.delete-btn-wrapper .delete-btn {
+    background: none;
+    border: 0;
+    color: #08f;
+    outline: none;
+    padding: 4px;
+    white-space: nowrap;
+}
+
+.delete-btn-wrapper .delete-btn:hover {
+    text-decoration: underline;
+}
+
+.cus-address {
+    margin-bottom: 4px;
+    max-width: 80%;
+    width: 100%;
+    color: rgba(0, 0, 0, .54);
+}
+
+.content-item .tag-default {
+    border: .5px solid;
+    border-radius: 1px;
+    padding: 2px 4px;
+    border-color: #ee4d2d;
+    color: #ee4d2d;
+    width: fit-content;
+}
+
+#addressSearch {
+    margin: 10px 0;
+    margin-top: 20px;
+    width: 100%;
+    padding: 10px;
+}
+
+#ensureRemove {
+    position: fixed;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    opacity: 0;
+    visibility: hidden;
+    z-index: 9999999;
+    background-color: var(--white);
+    transition: all 0.3s;
+}
+
+#ensureRemove.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+#ensureRemove .ensure-content {
+    padding: 32px;
+    box-shadow: 0px 0 18px rgba(0, 0, 0, 0.1);
+}
+
+#ensureRemove .ensure-content p {
+    font-size: 20px;
+}
+
+#ensureRemove .ensure-content .ensure-btn-wrapper {
+    margin-top: 32px;
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.ensure-btn-wrapper .red-btn {
+    background-color: var(--white);
+}
+
+.card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+

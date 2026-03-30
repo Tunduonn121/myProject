@@ -1,0 +1,88 @@
+﻿
+@{
+    ViewBag.Title = "Account";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    ViewBag.ControllerName = ViewContext.RouteData.Values["controller"].ToString();
+    ViewBag.ActionName = ViewContext.RouteData.Values["action"].ToString();
+}
+<link rel="stylesheet" href="~/Content/account.css" />
+
+<section class="main-section" id="accountSection">
+
+    <div class="container account-wrapper">
+
+        <aside id="accountNav">
+
+            <div id="brieflyCustomer">
+                <a href="/CustomerAccount/Account/Profile" data-tab="Profile">
+                    <div class="avatar">
+                        <div class="cover">
+                            <img src="" alt="" />
+                        </div>
+                    </div>
+                </a>
+                <div class="cus-name">
+                    <p></p>
+                    <a href="/CustomerAccount/Account/Profile" data-tab="Profile"> 
+                        <span><i class="fa-solid fa-pen"></i></span> 
+                        Update Profile
+                    </a>
+                </div>
+            </div>
+
+            <nav>
+                <ul>
+
+                    <li class="main-list">
+                        <a class="list-title">
+                            <i class="fa-solid fa-user"></i>
+                            <span>My Account</span>
+                        </a>
+                        <div class="nav-section">
+                            <a href="/CustomerAccount/Account/Profile" class="link-tab" data-tab="Profile">Profile</a>
+                            <a href="/CustomerAccount/Account/Address" class="link-tab" data-tab="Address">Address</a>
+                            <a href="/CustomerAccount/Account/ChangePassword" class="link-tab" data-tab="ChangePassword">Change Password</a>
+                        </div>
+                    </li>
+
+                    <li class="main-list">
+                        <a class="list-title">
+                            <i class="fa-solid fa-clipboard-list"></i>
+                            <span>My Booking</span>
+                        </a>
+                        <div class="nav-section">
+                            <a href="/CustomerAccount/Account/CustomerBooking" class="link-tab" data-tab="CustomerBooking">Foods/Drinks</a>
+                            <a href="/CustomerAccount/Account/CustomerReservation" class="link-tab" data-tab="CustomerReservation">Reservation</a>
+                            @*<a href="/CustomerAccount/Account/CustomerEvent" class="link-tab" data-tab="CustomerEvent">Event</a>*@
+                        </div>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <div class="account-content" id="accountContent">
+            @*@Html.Partial("_Profile")*@
+        </div>
+    </div>
+
+</section>
+
+<div id="ensureRemove">
+
+    <div class="ensure-content">
+        <p class="ensure-message">
+            Are you sure you want to remove this Address?
+        </p>
+
+        <div class="ensure-btn-wrapper">
+            <button data-ensure="false" class="red-btn">Get Back</button>
+            <button data-ensure="true" class="red-btn">Yes</button>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script type="module" src="~/Scripts/account.js"></script>
+}
+

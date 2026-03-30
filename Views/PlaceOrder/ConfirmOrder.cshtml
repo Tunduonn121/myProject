@@ -1,0 +1,102 @@
+﻿
+@{
+    ViewBag.Title = "ConfirmOrder";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    ViewBag.ControllerName = ViewContext.RouteData.Values["controller"].ToString();
+    ViewBag.ActionName = ViewContext.RouteData.Values["action"].ToString();
+}
+
+<div class="container">
+    <section class="success-section">
+        <h2 class="success-title">
+            🎉 Your Booking is Confirmed! 🎉
+        </h2>
+
+        <p class="success-message">
+            Thank you for your order. We're preparing everything to serve you the best experience. 🍽️
+        </p>
+
+        <div class="next-steps">
+            <h3>What to Expect</h3>
+            <p>📅 Show up on time and enjoy your meal!</p>
+            <p>💬 If you need any changes, contact us at <strong>BFood@gmail.com</strong></p>
+        </div>
+
+        <div class="action-buttons">
+            <button class="btn-go-home red-btn" onclick="window.location.href='@Url.Action("Index", "Restaurant")'">Go to Homepage</button>
+            <button class="btn-new-booking red-btn" onclick="window.location.href='@Url.Action("Menu", "Menu")'">Go to Menu</button>
+            <button class="btn-new-booking red-btn" onclick="window.location.href='@Url.Action("Cart", "Cart")'">Go to Cart</button>
+        </div>
+    </section>
+</div>
+
+<style>
+
+    header {
+        box-shadow: 0px 0 18px rgba(0, 0, 0, 0.1);
+    }
+
+    .banner, footer {
+        display: none;
+    }
+
+    .success-section {
+        text-align: center;
+        padding: 50px;
+        background-color: #f0f8ff;
+        border-radius: 8px;
+        margin: 64px auto;
+    }
+
+    .success-title {
+        font-size: 36px;
+        color: #28a745;
+        margin-bottom: 20px;
+        font-family: var(--menu-font);
+    }
+
+    .success-message {
+        font-size: 18px;
+        color: #333;
+        margin-bottom: 30px;
+        font-family: var(--menu-font);
+    }
+
+    .success-details {
+        margin-bottom: 30px;
+        font-size: 16px;
+    }
+
+    .payment-method {
+        font-size: 18px;
+        margin-bottom: 30px;
+    }
+
+    .next-steps {
+        font-size: 16px;
+        color: #555;
+        margin-bottom: 40px;
+    }
+
+    .next-steps h3 {
+        font-weight: 600;
+        font-family: var(--menu-font);
+    }
+
+    .action-buttons button {
+        border-radius: unset;
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        margin: 10px;
+        cursor: pointer;
+        font-size: 16px;
+        font-family: var(--menu-font);
+    }
+
+    .action-buttons button:hover {
+        background-color: #b71c1c;
+    }
+</style>
+

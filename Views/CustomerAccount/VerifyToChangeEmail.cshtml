@@ -1,0 +1,51 @@
+﻿
+@{
+    ViewBag.Title = "Verify";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    ViewBag.ControllerName = ViewContext.RouteData.Values["controller"].ToString();
+    ViewBag.ActionName = ViewContext.RouteData.Values["action"].ToString();
+}
+<link rel="stylesheet" href="~/Content/userSection.css" />
+<section class="main-section">
+    <div class="container">
+
+        <div class="forgot-password-wrapper">
+            <div class="aside-form">
+                <h2>Verify Your Password</h2>
+                <div class="preview">
+                    <div class="preview-image">
+                        <img src="~/Content/images/customers/imgAsideOfLoginPage.jpg" id="customerCoverDisplay" alt="" />
+                    </div>
+                    <p>To continue changing your email, please confirm your password.</p>
+                    <p>This helps us protect your account from unauthorized changes.</p>
+                </div>
+            </div>
+
+            @using (Html.BeginForm("VerifyToChangeEmail", "CustomerAccount", FormMethod.Post, new { enctype = "multipart/form-data", id = "verifyPasswordForm" }))
+            {
+                @Html.AntiForgeryToken();
+
+                <div class="form-group">
+                    <p class="error-message" id="customerPasswordError"></p>
+                    <div class="password-wrapper">
+                        <input class="passwordInput" type="password" name="CustomerPassword" placeholder="Enter Password" required />
+                        <div class="eye-icon-wrapper">
+                            <i class="fa-solid fa-eye"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="submit-btn-wrapper">
+                    <button type="submit" class="red-btn">Submit</button>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+@section Scripts {
+    <script src="~/Scripts/verifyPassword.js"></script>
+}
+
+
+

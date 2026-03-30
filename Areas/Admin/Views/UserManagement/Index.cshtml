@@ -1,0 +1,266 @@
+﻿@model IEnumerable<myProject.Models.Customer>
+@{
+    ViewBag.Title = "User Management";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+<link href="~/Content/vendor/datatables/dataTables.bootstrap4.min.css" rel="stylesheet">
+<link href="~/Content/userManagement.css" rel="stylesheet" />
+<style>
+    img {
+        height: 204px;
+        object-fit: cover;
+        aspect-ratio: 1;
+    }
+
+    .btn-wrapper {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 8px; 
+        width: 100%; 
+    }
+
+    .btn-wrapper a {
+        width: 100%;
+        text-align: center;
+    }
+</style>
+<section class="main-section">
+    <div class="container-fluid">
+
+        <!-- Page Heading -->
+        <h1 class="h3 mb-2 text-gray-800">User Tables</h1>
+
+        <!-- DataTales Example -->
+        <div class="card shadow mb-4">
+            <div class="card-header py-3">
+                <h6 class="m-0 font-weight-bold text-primary">DataTables Of User</h6>
+                <a class="btn btn-primary" href="@Url.Action("Index", "UserManagement")">
+                    <span><span><i class="fa-solid fa-arrows-rotate"></i></span> </span>
+                    <span>Refresh</span>
+                </a>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <div id="dataTable_wrapper" class="dataTables_wrapper dt-bootstrap4">
+                        @*<div class="row"><div class="col-sm-12 col-md-6"><div class="dataTables_length" id="dataTable_length"><label>Show <select name="dataTable_length" aria-controls="dataTable" class="custom-select custom-select-sm form-control form-control-sm"><option value="10">10</option><option value="25">25</option><option value="50">50</option><option value="100">100</option></select> entries</label></div></div><div class="col-sm-12 col-md-6"><div id="dataTable_filter" class="dataTables_filter"><label>Search:<input type="search" class="form-control form-control-sm" placeholder="" aria-controls="dataTable"></label></div></div></div><div class="row">*@
+                        <div class="col-sm-12">
+                            <table class="table table-bordered dataTable" id="dataTable" width="100%" cellspacing="0" role="grid" aria-describedby="dataTable_info" style="width: 100%;">
+                                <thead>
+                                    <tr role="row">
+                                        <th class="sorting sorting_asc" tabindex="0" aria-controls="dataTable" rowspan="1" colspan="1" aria-sort="ascending" aria-label="Name: activate to sort column descending" style="width: 10px;">
+                                            UID
+                                        </th>
+                                        <th class="sorting" tabindex="0" aria-controls="dataTable" rowspan="1" colspan="1" aria-sort="ascending" aria-label="Name: activate to sort column descending" style="width: 271px;">
+                                            Cover
+                                        </th>
+                                        <th class="sorting" tabindex="0" aria-controls="dataTable" rowspan="1" colspan="1" aria-label="Position: activate to sort column ascending" style="width: 199px;">
+                                            Name
+                                        </th>
+                                        <th class="sorting" tabindex="0" aria-controls="dataTable" rowspan="1" colspan="1" aria-label="Office: activate to sort column ascending" style="width: 199px;">
+                                            Phone Number
+                                        </th>
+                                        <th class="sorting" tabindex="0" aria-controls="dataTable" rowspan="1" colspan="1" aria-label="Age: activate to sort column ascending" style="width: 402px;">
+                                            Email
+                                        </th>
+                                        <th class="sorting" tabindex="0" aria-controls="dataTable" rowspan="1" colspan="1" aria-label="Start date: activate to sort column ascending" style="width: 189px;">
+                                            Password
+                                        </th>
+                                        <th class="sorting" tabindex="0" aria-controls="dataTable" rowspan="1" colspan="1" aria-label="Salary: activate to sort column ascending" style="width: 171px;">
+                                            DOB
+                                        </th>
+                                        <th class="sorting" tabindex="0" aria-controls="dataTable" rowspan="1" colspan="1" aria-label="Salary: activate to sort column ascending" style="width: 171px;">
+                                            Address
+                                        </th>
+                                        <th class="sorting" tabindex="0" aria-controls="dataTable" rowspan="1" colspan="1" aria-label="Salary: activate to sort column ascending" style="width: 171px;">
+                                            Reset Password Token
+                                        </th>
+                                        <th class="sorting" tabindex="0" aria-controls="dataTable" rowspan="1" colspan="1" aria-label="Salary: activate to sort column ascending" style="width: 171px;">
+                                            Account Status
+                                        </th>
+                                        <th class="sorting" tabindex="0" aria-controls="dataTable" rowspan="1" colspan="1" aria-label="Salary: activate to sort column ascending" style="width: 120px;">
+                                            Action
+                                        </th>
+                                    </tr>
+                                </thead>
+                                <tfoot>
+                                    <tr role="row">
+                                        <th class="sorting sorting_asc" tabindex="0" aria-controls="dataTable" rowspan="1" colspan="1" aria-sort="ascending" aria-label="Name: activate to sort column descending" style="width: 10px;">
+                                            UID
+                                        </th>
+                                        <th class="sorting" tabindex="0" aria-controls="dataTable" rowspan="1" colspan="1" aria-sort="ascending" aria-label="Name: activate to sort column descending" style="width: 271px;">
+                                            Cover
+                                        </th>
+                                        <th class="sorting" tabindex="0" aria-controls="dataTable" rowspan="1" colspan="1" aria-label="Position: activate to sort column ascending" style="width: 199px;">
+                                            Name
+                                        </th>
+                                        <th class="sorting" tabindex="0" aria-controls="dataTable" rowspan="1" colspan="1" aria-label="Office: activate to sort column ascending" style="width: 199px;">
+                                            Phone Number
+                                        </th>
+                                        <th class="sorting" tabindex="0" aria-controls="dataTable" rowspan="1" colspan="1" aria-label="Age: activate to sort column ascending" style="width: 402px;">
+                                            Email
+                                        </th>
+                                        <th class="sorting" tabindex="0" aria-controls="dataTable" rowspan="1" colspan="1" aria-label="Start date: activate to sort column ascending" style="width: 189px;">
+                                            Password
+                                        </th>
+                                        <th class="sorting" tabindex="0" aria-controls="dataTable" rowspan="1" colspan="1" aria-label="Salary: activate to sort column ascending" style="width: 171px;">
+                                            DOB
+                                        </th>
+                                        <th class="sorting" tabindex="0" aria-controls="dataTable" rowspan="1" colspan="1" aria-label="Salary: activate to sort column ascending" style="width: 171px;">
+                                            Address
+                                        </th>
+                                        <th class="sorting" tabindex="0" aria-controls="dataTable" rowspan="1" colspan="1" aria-label="Salary: activate to sort column ascending" style="width: 171px;">
+                                            Reset Password Token
+                                        </th>
+                                        <th class="sorting" tabindex="0" aria-controls="dataTable" rowspan="1" colspan="1" aria-label="Salary: activate to sort column ascending" style="width: 171px;">
+                                            Account Status
+                                        </th>
+                                        <th class="sorting" tabindex="0" aria-controls="dataTable" rowspan="1" colspan="1" aria-label="Salary: activate to sort column ascending" style="width: 120px;">
+                                            Action
+                                        </th>
+                                    </tr>
+                                </tfoot>
+                                <tbody>
+
+                                    @foreach (var customer in Model)
+                                    {
+                                        <tr class="even">
+                                            <td class="sorting_1">
+                                                <span>@customer.CustomerID</span>
+                                            </td>
+                                            <td>
+                                                @if (customer != null && !string.IsNullOrEmpty(customer.CustomerCover))
+                                                {
+                                                    <img src="@Url.Content(customer.CustomerCover)" />
+                                                }
+                                                else
+                                                {
+                                                    <span>No Data</span>
+                                                }
+                                            </td>
+                                            <td>
+                                                @customer.CustomerName
+                                            </td>
+                                            <td>@customer.Phone</td>
+                                            <td>@customer.Email</td>
+                                            <td>@customer.CustomerPassword</td>
+                                            <td>
+                                                @if (customer.DOB != null)
+                                                {
+                                                    <span>@(customer.DOB?.ToString("dd/MM/yyyy"))</span>
+                                                }
+                                                else
+                                                {
+                                                    <span>No Data</span>
+                                                }
+                                            </td>
+                                            <td>
+                                                <div class="btn-wrapper">
+                                                    <button data-id="@customer.CustomerID" class="btn btn-info" onclick="loadDeliveryInfor(@customer.CustomerID)">View</button>
+                                                </div>
+                                            </td>
+                                            <td>
+                                                @if (customer.ResetPasswordToken != null)
+                                                {
+                                                    @customer.ResetPasswordToken
+                                                }
+                                                else
+                                                {
+                                                    <span>No Data</span>
+                                                }
+                                            </td>
+                                            <td>
+                                                @if (customer.IsDisable == false)
+                                                {
+                                                    <span style="color: #36b9cc">Account Active</span>
+                                                }
+                                                else
+                                                {
+                                                    <span style="color: #e74a3b">Account Suspended</span>
+                                                }
+                                            </td>
+                                            <td style="position: relative; height: auto;">
+                                                <div class="btn-wrapper">
+
+                                                    @*<a href="#" class="btn btn-primary">Activity</a>*@
+                                                    @if (customer.IsDisable)
+                                                    {
+                                                        using (Html.BeginForm("RestoreDisable", "UserManagement", new { customerId = customer.CustomerID }, FormMethod.Post, new { @class = "d-inline" }))
+                                                        {
+                                                            @Html.AntiForgeryToken()
+                                                            <button type="submit" class="btn btn-success">Reactivate</button>
+                                                        }
+                                                    }
+                                                    else
+                                                    {
+                                                        <a href="@Url.Action("DeleteCustomer", "UserManagement", new { customerId = customer.CustomerID })" )" class="btn btn-danger">Delete</a>
+                                                    }
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div id="ensureRemove">
+
+    <div class="ensure-content">
+        <p class="ensure-message">
+            Are you sure you want to remove this Address?
+        </p>
+
+        <div class="ensure-btn-wrapper">
+            <button data-ensure="false" class="btn btn-danger">Get Back</button>
+            <button data-ensure="true" class="btn red-btn">Yes</button>
+        </div>
+    </div>
+</div>
+
+@section scripts {
+    <script src="~/Scripts/vendor/jquery/jquery.min.js"></script>
+    <script src="~/Scripts/vendor/datatables/jquery.dataTables.min.js"></script>
+    <script src="~/Scripts/vendor/datatables/dataTables.bootstrap4.min.js"></script>
+    <script src="~/Scripts/js/demo/datatables-demo.js"></script>
+    <script src="~/Scripts/userManagement.js"></script>
+
+    <script>
+    @if (TempData["Success"] != null)
+    {
+        <text>
+            Swal.fire({
+                icon: 'success',
+                title: 'Success',
+                text: @Html.Raw(Json.Encode(TempData["Success"]))
+            });
+        </text>
+    }
+
+    @if (TempData["Error"] != null)
+    {
+        <text>
+            Swal.fire({
+                icon: 'error',
+                title: 'Error',
+                text: @Html.Raw(Json.Encode(TempData["Error"]))
+            });
+        </text>
+    }
+
+    @if (TempData["Debug"] != null)
+    {
+        <text>
+            console.log(@Html.Raw(Json.Encode(TempData["Debug"])));
+        </text>
+    }
+    </script>
+}
+
+

@@ -1,0 +1,147 @@
+﻿
+@{
+    ViewBag.Title = "Cart";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    ViewBag.BannerTitle = "🔔 Your Cart is Ready!";
+    ViewBag.BannerText = "🛒 Review your selected delicious meals below before proceeding." +
+                        "🍽️ Want to add more? Keep exploring our menu!" +
+                        "🌱 All dishes are made with fresh, organic ingredients — just for you!\";";
+
+    ViewBag.BannerButtonMessage = " Explore now!";
+    ViewBag.BannerButtonNavTo = "#cart";
+
+    ViewBag.ControllerName = ViewContext.RouteData.Values["controller"].ToString();
+    ViewBag.ActionName = ViewContext.RouteData.Values["action"].ToString();
+
+}
+<link rel="stylesheet" href="~/Content/cart.css" />
+
+<section class="main-section" id="cart">
+
+    <div class="container">
+
+        <div class="all-cart-items-wrapper">
+
+            <div class="title-items">
+
+                <div class="checkbox-wrapper">
+                    <input type="checkbox" data-checked="false" />
+                    <div class="checkbox-box-all" id="selectAll">
+                        <div class="marked">
+                            <i class="fa-solid fa-check"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-name">Product</div>
+                <div class="unit-price">Unit Price</div>
+                <div class="quantity">Quantity</div>
+                <div class="total-price">Total Price</div>
+                <div class="action">Action</div>
+            </div>
+
+            <div id="cartItemsWrapper">
+
+            </div>
+
+            <div id="previewCart">
+                <div class="checkbox-wrapper">
+                    <input type="checkbox" data-checked="false" />
+                    <div class="checkbox-box-all" id="selectAll">
+                        <div class="marked">
+                            <i class="fa-solid fa-check"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <a id="selectAllBtn" href="javascript:void(0)">Select All (<span id="productQunatity">0</span>)</a>
+                <a id="removeItemBtn" href="javascript:void(0)">Remove</a>
+                <div></div>
+                <a href="javascript:void(0)" onclick="addSelectedItemToFavorite()">Add To Favorite</a>
+                <div class="tmp-el"></div>
+                <div class="calculate">
+                    <div class="total-selected-product">Total (<span>0</span> Products): </div>
+                    <div class="price"><span class="show-price">0</span> <span>VND</span></div>
+                </div>
+
+                <a class="red-btn" href="javascript:void(0)" id="placeOrderBtn">Place Order</a>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div id="ensureRemove">
+
+        <div class="ensure-content">
+            <p class="ensure-message">
+                Are you sure you want to remove this item from your cart?
+            </p>
+
+            <div class="ensure-btn-wrapper">
+                <button data-ensure="false" class="red-btn">Get Back</button>
+                <button data-ensure="true" class="red-btn">Yes</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="BfoodAlertWrapper">
+        <div class="Bfood-alert">
+            <p class="ensure-message">
+                You are allowed to choose a maximum of 100 items per category (food and drink).
+            </p>
+
+            <div class="alert-btn">
+                <button class="red-btn" onclick="removeAlertMessageOnclick()">Oke</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="select-item-alert">
+        <div class="icon-wrapper">
+            <i class="fa-solid fa-comment">
+                <span>!</span>
+            </i>
+        </div>
+        <p class="select-item-message">
+            Please choose the product!
+        </p>
+    </div>
+
+    <div class="add-to-favorite-successfully">
+        <div class="icon-wrapper">
+            <i class="fa-solid fa-comment">
+                <span>✔</span>
+            </i>
+        </div>
+        <p class="favorite-successfully-message">
+            Please choose the product!
+        </p>
+    </div>
+    <!-- Empty Cart -->
+    @*<div id="emptyCart">
+            <div class="container">
+
+                <div class="empty-cart-content">
+
+                    <div class="empty-cart-img-wrapper">
+                        <img src="~/Content/images/imagesOfCartSection/emptyCart.jpg" />
+                    </div>
+                    <h3>Your Cart is Empty now!</h3>
+                    <a href="@Url.Action("Menu", "Menu")" class="red-btn">Let go to menu</a>
+
+                </div>
+
+            </div>
+        </div>*@
+
+
+</section>
+
+
+@section Scripts {
+    <script src="~/Scripts/cart.js"></script>
+}
+
+

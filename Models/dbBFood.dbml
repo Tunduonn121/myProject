@@ -1,0 +1,206 @@
+﻿<?xml version="1.0" encoding="utf-8"?><Database Name="BFood" Class="dbBFoodDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
+  <Table Name="dbo.FeedBacks" Member="FeedBacks">
+    <Type Name="FeedBack">
+      <Column Name="FeedBackID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="CustomerID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="Comment" Type="System.String" DbType="NVarChar(600)" CanBeNull="true" />
+      <Column Name="Rating" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="CreateAt" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Association Name="Customer_FeedBack" Member="Customer" ThisKey="CustomerID" OtherKey="CustomerID" Type="Customer" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.EventBooking" Member="EventBookings">
+    <Type Name="EventBooking">
+      <Column Name="EventBookingID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="IsPayment" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="BookingDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="EventDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="CustomerID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="PaymentMethod" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Association Name="EventBooking_EventBookingDetail" Member="EventBookingDetails" ThisKey="EventBookingID" OtherKey="EventBookingID" Type="EventBookingDetail" />
+      <Association Name="Customer_EventBooking" Member="Customer" ThisKey="CustomerID" OtherKey="CustomerID" Type="Customer" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.EventRestaurant" Member="EventRestaurants">
+    <Type Name="EventRestaurant">
+      <Column Name="EventID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="EventName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="Price" Type="System.Decimal" DbType="Decimal(18,1)" CanBeNull="true" />
+      <Column Name="EventCover" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="EventDesc" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Association Name="EventRestaurant_EventBookingDetail" Member="EventBookingDetails" ThisKey="EventID" OtherKey="EventID" Type="EventBookingDetail" />
+    </Type>
+  </Table>
+  <Table Name="dbo.EventBookingDetail" Member="EventBookingDetails">
+    <Type Name="EventBookingDetail">
+      <Column Name="EventBookingID" Type="System.Int32" DbType="Int NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="EventID" Type="System.Int32" DbType="Int NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="FoodID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="ChefID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="Quantity" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="Price" Type="System.Decimal" DbType="Decimal(18,0)" CanBeNull="true" />
+      <Column Name="FoodList" Type="System.String" DbType="NVarChar(300)" CanBeNull="true" />
+      <Column Name="GuestNum" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Association Name="EventBooking_EventBookingDetail" Member="EventBooking" ThisKey="EventBookingID" OtherKey="EventBookingID" Type="EventBooking" IsForeignKey="true" />
+      <Association Name="EventRestaurant_EventBookingDetail" Member="EventRestaurant" ThisKey="EventID" OtherKey="EventID" Type="EventRestaurant" IsForeignKey="true" />
+      <Association Name="Chef_EventBookingDetail" Member="Chef" ThisKey="ChefID" OtherKey="ChefID" Type="Chef" IsForeignKey="true" />
+      <Association Name="Food_EventBookingDetail" Member="Food" ThisKey="FoodID" OtherKey="FoodID" Type="Food" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.Chefs" Member="Chefs">
+    <Type Name="Chef">
+      <Column Name="ChefID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="ChefName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="Specialty" Type="System.String" DbType="NVarChar(300)" CanBeNull="true" />
+      <Column Name="ChefCover" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="Position" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Association Name="Chef_EventBookingDetail" Member="EventBookingDetails" ThisKey="ChefID" OtherKey="ChefID" Type="EventBookingDetail" />
+    </Type>
+  </Table>
+  <Table Name="dbo.BookingDetail" Member="BookingDetails">
+    <Type Name="BookingDetail">
+      <Column Name="BookingID" Type="System.Int32" DbType="Int NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="ProductID" Type="System.Int32" DbType="Int NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="ItemType" Type="System.String" DbType="NVarChar(10) NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="Quantity" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="Price" Type="System.Decimal" DbType="Decimal(18,1)" CanBeNull="true" />
+      <Association Name="Booking_BookingDetail" Member="Booking" ThisKey="BookingID" OtherKey="BookingID" Type="Booking" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.Booking" Member="Bookings">
+    <Type Name="Booking">
+      <Column Name="BookingID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="BookingDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="DeliveryDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="IsShip" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="IsPayment" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="PaymentMethod" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="OrderStatus" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="CustomerRequirement" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="InforID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="CustomerID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Association Name="Booking_BookingDetail" Member="BookingDetails" ThisKey="BookingID" OtherKey="BookingID" Type="BookingDetail" />
+      <Association Name="DeliveryInfor_Booking" Member="DeliveryInfor" ThisKey="InforID" OtherKey="InforID" Type="DeliveryInfor" IsForeignKey="true" />
+      <Association Name="Customer_Booking" Member="Customer" ThisKey="CustomerID" OtherKey="CustomerID" Type="Customer" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.BookingTableMenuDetail" Member="BookingTableMenuDetails">
+    <Type Name="BookingTableMenuDetail">
+      <Column Name="BookingTableMenuDetailID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="BookingTableID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="MenuItemID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="ItemType" Type="System.String" DbType="NVarChar(10)" CanBeNull="true" />
+      <Column Name="Quantity" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="UnitPrice" Type="System.Decimal" DbType="Decimal(18,2) NOT NULL" CanBeNull="false" />
+      <Association Name="BookingTable_BookingTableMenuDetail" Member="BookingTable" ThisKey="BookingTableID" OtherKey="BookingTableID" Type="BookingTable" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.TimeSlot" Member="TimeSlots">
+    <Type Name="TimeSlot">
+      <Column Name="TimeSlotID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="StartTime" Type="System.TimeSpan" DbType="Time NOT NULL" CanBeNull="false" />
+      <Column Name="EndTime" Type="System.TimeSpan" DbType="Time NOT NULL" CanBeNull="false" />
+      <Column Name="Label" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+      <Association Name="TimeSlot_BookingTable" Member="BookingTables" ThisKey="TimeSlotID" OtherKey="TimeSlotID" Type="BookingTable" />
+    </Type>
+  </Table>
+  <Table Name="dbo.TableRestaurant" Member="TableRestaurants">
+    <Type Name="TableRestaurant">
+      <Column Name="TableID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="TableCode" Type="System.String" DbType="NVarChar(20) NOT NULL" CanBeNull="false" />
+      <Column Name="Capacity" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="Area" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="IsAvailable" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Association Name="TableRestaurant_BookingTableDetail" Member="BookingTableDetails" ThisKey="TableID" OtherKey="TableID" Type="BookingTableDetail" />
+    </Type>
+  </Table>
+  <Table Name="dbo.BookingTableDetail" Member="BookingTableDetails">
+    <Type Name="BookingTableDetail">
+      <Column Name="BookingTableDetailID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="BookingTableID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="TableID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Association Name="TableRestaurant_BookingTableDetail" Member="TableRestaurant" ThisKey="TableID" OtherKey="TableID" Type="TableRestaurant" IsForeignKey="true" />
+      <Association Name="BookingTable_BookingTableDetail" Member="BookingTable" ThisKey="BookingTableID" OtherKey="BookingTableID" Type="BookingTable" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.BookingTable" Member="BookingTables">
+    <Type Name="BookingTable">
+      <Column Name="BookingTableID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="CustomerID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="GuestName" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="GuestEmail" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="GuestPhone" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="GuestCount" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="BookingDate" Type="System.DateTime" DbType="Date NOT NULL" CanBeNull="false" />
+      <Column Name="TimeSlotID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="TotalPrice" Type="System.Decimal" DbType="Decimal(18,2)" CanBeNull="true" />
+      <Column Name="IsPayment" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="Note" Type="System.String" DbType="NVarChar(255)" CanBeNull="true" />
+      <Column Name="CreatedAt" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="BookingStatus" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Association Name="BookingTable_BookingTableMenuDetail" Member="BookingTableMenuDetails" ThisKey="BookingTableID" OtherKey="BookingTableID" Type="BookingTableMenuDetail" />
+      <Association Name="BookingTable_BookingTableDetail" Member="BookingTableDetails" ThisKey="BookingTableID" OtherKey="BookingTableID" Type="BookingTableDetail" />
+      <Association Name="TimeSlot_BookingTable" Member="TimeSlot" ThisKey="TimeSlotID" OtherKey="TimeSlotID" Type="TimeSlot" IsForeignKey="true" />
+      <Association Name="Customer_BookingTable" Member="Customer" ThisKey="CustomerID" OtherKey="CustomerID" Type="Customer" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.DeliveryInfor" Member="DeliveryInfors">
+    <Type Name="DeliveryInfor">
+      <Column Name="InforID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="CustomerID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="CustomerName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="Phone" Type="System.String" DbType="NVarChar(11)" CanBeNull="true" />
+      <Column Name="CustomerAddress" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="IsSelect" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="IsDisabled" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Association Name="DeliveryInfor_Booking" Member="Bookings" ThisKey="InforID" OtherKey="InforID" Type="Booking" />
+      <Association Name="Customer_DeliveryInfor" Member="Customer" ThisKey="CustomerID" OtherKey="CustomerID" Type="Customer" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.Customers" Member="Customers">
+    <Type Name="Customer">
+      <Column Name="CustomerID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="CustomerName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="DOB" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="CustomerAddress" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="Email" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="CustomerPassword" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="Phone" Type="System.String" DbType="NVarChar(11)" CanBeNull="true" />
+      <Column Name="CustomerCover" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="CustomerRole" Type="System.String" DbType="NVarChar(6)" CanBeNull="true" />
+      <Column Name="ResetPasswordToken" Type="System.String" DbType="NVarChar(255)" CanBeNull="true" />
+      <Column Name="ResetTokenExpiry" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="IsDisable" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+      <Association Name="Customer_FeedBack" Member="FeedBacks" ThisKey="CustomerID" OtherKey="CustomerID" Type="FeedBack" />
+      <Association Name="Customer_EventBooking" Member="EventBookings" ThisKey="CustomerID" OtherKey="CustomerID" Type="EventBooking" />
+      <Association Name="Customer_Booking" Member="Bookings" ThisKey="CustomerID" OtherKey="CustomerID" Type="Booking" />
+      <Association Name="Customer_BookingTable" Member="BookingTables" ThisKey="CustomerID" OtherKey="CustomerID" Type="BookingTable" />
+      <Association Name="Customer_DeliveryInfor" Member="DeliveryInfors" ThisKey="CustomerID" OtherKey="CustomerID" Type="DeliveryInfor" />
+    </Type>
+  </Table>
+  <Table Name="dbo.Drinks" Member="Drinks">
+    <Type Name="Drink">
+      <Column Name="DrinkID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="DrinkName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="DrinkCover" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="Price" Type="System.Decimal" DbType="Decimal(18,1)" CanBeNull="true" />
+      <Column Name="DrinkType" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="Category" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="Ingredients" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="IsDisable" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+    </Type>
+  </Table>
+  <Table Name="dbo.Foods" Member="Foods">
+    <Type Name="Food">
+      <Column Name="FoodID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="FoodName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="Ingredients" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="FoodCover" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="Price" Type="System.Decimal" DbType="Decimal(18,1)" CanBeNull="true" />
+      <Column Name="PeriodMeal" Type="System.String" DbType="NVarChar(10)" CanBeNull="true" />
+      <Column Name="Category" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="IsDisable" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+      <Association Name="Food_EventBookingDetail" Member="EventBookingDetails" ThisKey="FoodID" OtherKey="FoodID" Type="EventBookingDetail" />
+    </Type>
+  </Table>
+</Database>

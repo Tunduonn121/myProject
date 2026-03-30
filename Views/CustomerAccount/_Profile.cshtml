@@ -1,0 +1,94 @@
+﻿
+<div class="profile-title-wrapper">
+    <h1>My Profile</h1>
+    <p>Manage profile information to secure your account</p>
+</div>
+
+<div class="profile-inner-wrapper">
+    <div class="form-wrapper">
+        @using (Html.BeginForm("UpdateProfile", "CustomerAccount", FormMethod.Post, new { enctype = "multipart/form-data", id = "updateProfileForm" }))
+        {
+            @Html.AntiForgeryToken();
+        <table>
+
+            <tr>
+                <td></td>
+                <td class="error-wrapper">
+                    <p class="error-message" id="nameError"></p>
+                </td>
+            </tr>
+            <tr>
+                <td class="label-wrapper">
+                    <label for="customerName">Name</label>
+                </td>
+                <td class="input-wrapper">
+                    <div class="input-inner-wrapper">
+                        <input type="text" id="customerName" name="CustomerName" maxlength="50" required />
+                    </div>
+                    @*<div class="error-wrapper">
+                        <p class="error-message" id="nameError"></p>
+                    </div>*@
+                </td>
+            </tr>
+
+            <tr>
+                <td class="label-wrapper">
+                    <label>Email</label>
+                </td>
+                <td class="input-wrapper">
+                    <div class="private-infor">
+                        <p id="email" style="font-family: monospace;"></p>
+                        <a class="change-infor" href="@Url.Action("VerifyToChangeEmail", "CustomerAccount")">Change</a>
+                    </div>
+                </td>
+            </tr>
+
+            <tr>
+                <td class="label-wrapper">
+                    <label>Phone</label>
+                </td>
+                <td class="input-wrapper">
+                    <div class="private-infor">
+                        <p id="phone" style="font-family: monospace;"></p>
+                        <a class="change-infor"  href="@Url.Action("VerifyToChangePhone", "CustomerAccount")">Change</a>
+                    </div>
+                </td>
+            </tr>
+
+            <tr>
+                <td class="label-wrapper">
+                    <label for="dob">Date Of Birth</label>
+                </td>
+                <td class="input-wrapper">
+                    <div class="input-inner-wrapper">
+                        <input type="date" id="dob" name="DOB" />
+                    </div>
+                </td>
+            </tr>
+
+            <tr>
+                <td class="label-wrapper">
+                    <label></label>
+                </td>
+                <td class="input-wrapper">
+                    <button type="submit" class="red-btn">SAVE</button>
+                </td>
+            </tr>
+
+        </table>
+        <input type="file" accept=".jpg,.jpeg,.png" hidden id="customerCover" name="CustomerCover" />
+        }
+    </div>
+
+    <div class="profile-cover">
+        <div class="profile-cover-inner">
+            <div class="cover-wrapper">
+                <div class="show-cover"></div>
+            </div>
+            <button type="button" class="red-btn">Choose Image</button>
+            <p>
+                Format: .JPEG, .PNG
+            </p>
+        </div>
+    </div>
+</div>

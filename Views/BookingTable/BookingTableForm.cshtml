@@ -1,0 +1,104 @@
+﻿
+@{
+    ViewBag.Title = "Booking Table";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    ViewBag.ControllerName = ViewContext.RouteData.Values["controller"].ToString();
+    ViewBag.ActionName = ViewContext.RouteData.Values["action"].ToString();
+}
+
+<link href="https://cdn.jsdelivr.net/npm/tom-select/dist/css/tom-select.css" rel="stylesheet">
+<link rel="stylesheet" href="~/Content/bookingTable.css" />
+
+<section class="main-section" id="bookingTableSection">
+
+    <div class="container">
+        <div class="row justify-content-end">
+            <div class="col-md-6">
+                @using (Html.BeginForm("SubmitBookingTableForm", "BookingTable", FormMethod.Post, new { enctype = "multipart/form-data", id = "bookingTableForm" }))
+                {
+
+                    @Html.AntiForgeryToken();
+
+                    <h3 class="form-title">
+                        Booking Table
+                    </h3>
+                    <p class="warning-message">
+                        <span>
+                            *PLEASE NOTE:
+                        </span>
+                        We will contact you within 24 hours after your booking to confirm your table reservation.
+                    </p>
+
+                    <p class="error-message" id="fulfillError"></p>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <label for="guestName">Full Name :</label>
+                            <input type="text" id="guestName" name="GuestName" class="form-control mb-2 valid" placeholder="Aa" value="@Html.AttributeEncode(ViewBag.Customer?.CustomerName)" maxlength="50" required />
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="guestEmail">Email :</label>
+                            <input type="email" id="guestEmail" name="GuestEmail" class="form-control mb-2 valid" placeholder="Aa" value="@Html.AttributeEncode(ViewBag.Customer?.Email)" maxlength="100" required />
+                            <p class="error-message" id="guestEmailError"></p>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="guestPhone">Phone Number :</label>
+                            <input type="text" id="guestPhone" name="GuestPhone" class="form-control mb-2 valid" placeholder="084-" value="@Html.AttributeEncode(ViewBag.Customer?.Phone)" maxlength="11" required />
+                            <p class="error-message" id="guestPhoneError"></p>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="guestCount">Number Of Guests :</label>
+                            <input type="text" min="1" max="20" maxlength="2" id="guestCount" name="GuestCount" class="form-control mb-2 valid" placeholder="1" required />
+                            <p class="error-message" id="guestCountError"></p>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="bookingDate">Month/ Date/ Year</label>
+                            <input type="date" id="bookingDate" name="BookingDate" class="form-control mb-2 valid" placeholder="dd/mm/yyyy" required />
+                            <p class="error-message" id="dateTimeError"></p>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="timeSlot">Time</label>
+                            <input type="text" id="timeSlot" class="form-control mb-2 valid" placeholder="0:00" required readonly />
+                            <p class="error-message" id="timeSlotIdError"></p>
+                            <select id="timeSlotSelect">
+                            </select>
+                            <input type="hidden" name="TimeSlotID" id="TimeSlotID" hidden required />
+                        </div>
+
+                        <div class="col-md-12">
+                            <label for="note">Special Requirements</label>
+                            <textarea id="note" name="Note" rows="3" placeholder="Aa" class="form-control mb-2" maxlength="255"></textarea>
+                        </div>
+
+                        <div class="col-md-12">
+                            <div class="mt-2">
+                                <div class="d-flex align-items-center gap-2">
+                                    <input type="checkbox" name="AcceptedEmail" id="acceptedEmail" />
+                                    <label for="acceptedEmail" class="mb-0">I want to confirm my reservation by email</label>
+                                </div>
+                            </div>
+
+                            <input type="submit" class="red-btn mt-3 w-100 border-0" value="Booking" />
+                        </div>
+
+
+                    </div>
+
+                }
+            </div>
+        </div>
+    </div>
+
+</section>
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/tom-select/dist/js/tom-select.complete.min.js"></script>
+    <script src="~/Scripts/bookingTable.js"></script>
+}
+
+

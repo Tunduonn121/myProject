@@ -1,0 +1,1150 @@
+﻿
+header {
+    box-shadow: 0px 0 18px rgba(0, 0, 0, 0.1);
+}
+
+.banner {
+    display: none;
+}
+
+/*footer {
+    position: fixed;
+    z-index: 4;
+    bottom: 0;
+}*/
+
+/* ---------------------------------------------------------- */
+
+section {
+    background-color: #F5F5F5;
+}
+
+#deliveryInfor {
+    background: var(--white);
+    box-shadow: 0 1px 1px 0 rgba(0, 0, 0, .05);
+}
+
+#deliveryInfor .deco-top {
+    background-image: repeating-linear-gradient(45deg, #6fa6d6, #6fa6d6 33px, transparent 0, transparent 41px, #f18d9b 0, #f18d9b 74px, transparent 0, transparent 82px);
+    background-position-x: -30px;
+    background-size: 116px 3px;
+    height: 3px;
+    width: 100%;
+}
+
+#deliveryInfor .infor-content {
+    padding: 28px 30px 24px;
+}
+
+.infor-content .infor-title {
+    align-items: center;
+    color: var(--accent-color);
+    display: flex;
+    flex: 1 1 auto;
+    font-size: 1.125rem;
+    margin-bottom: 20px;
+    text-transform: capitalize;
+}
+
+.infor-title i {
+    margin-right: 9px;
+    height: 16px;
+    width: 12px;
+}
+
+.infor-title h2 {
+    font-family: var(--menu-font);
+    font-size: 18px;
+    color: var(--accent-color);
+}
+
+.infor-content .inner-content-wrapper {
+    align-items: center;
+    display: flex;
+}
+
+.infor-content .inner-content {
+    align-items: center;
+    display: flex;
+}
+
+.inner-content #customer-contact span {
+    font-weight: bold;
+    font-family: var(--menu-font);
+    font-size: 18px;
+}
+
+
+.infor-content .inner-content #cus-address {
+    margin-left: 20px;
+    word-break: break-word;
+}
+
+.infor-content .inner-content .default-infor {
+    border: .5px solid;
+    border-radius: 1px;
+    color: var(--accent-color);
+    flex-shrink: 0;
+    font-size: 12px;
+    margin-left: 1.5em;
+    padding: 2px 5px;
+    text-transform: capitalize;
+}
+
+.infor-content .inner-content-wrapper .change-btn-wrapper {
+    margin-left: 2.5rem;
+}
+
+.inner-content-wrapper .change-btn-wrapper button {
+    border: unset;
+    background-color: unset;
+    color: #05a;
+}
+
+.place-order-item {
+    border-radius: 3px;
+    box-shadow: 0 1px 1px 0 rgba(0, 0, 0, .05);
+    margin-top: 12px;
+    background-color: var(--white);
+}
+
+.place-order-item .item-title {
+    background: var(--white);
+    border-radius: 3px;
+    padding: 24px 30px 24px;
+    display: flex;
+    align-items: center;
+}
+
+.place-order-item .item-title h2 {
+    flex: 4;
+    font-size: 18px;
+}
+
+.place-order-item .item-title div {
+    flex: 2;
+    text-align: center;
+    color: rgba(0, 0, 0, .54);
+}
+
+.place-order-item .item-infor {
+    display: flex;
+    align-items: center;
+    margin: 0 30px;
+    padding-bottom: 24px;
+}
+
+.place-order-item .item-infor .product-name {
+    display: flex;
+    align-items: center;
+    flex: 4;
+    gap: 10px;
+}
+
+.place-order-item .item-infor .product-name .item-name p {
+    font-family: var(--menu-font);
+}
+
+.place-order-item .item-infor .product-name .item-name p:nth-child(2) {
+    color: var(--accent-color);
+}
+
+.place-order-item .item-infor .unit-price,
+.place-order-item .item-infor .quantity,
+.place-order-item .item-infor .total-price,
+.place-order-item .item-infor .tmp {
+    flex: 2;
+    text-align: center;
+}
+
+.place-order-item .item-infor img {
+    border-radius: 50%;
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
+}
+
+.total-section {
+    border-top: 3px dotted var(--gray);
+    background-color: #FAFDFF;
+}
+
+.total-section .customer-message {
+    border-right: 3px dotted var(--gray);
+    padding: 25px;
+}
+
+.total-section .customer-message p {
+    margin-bottom: 10px;
+    font-family: var(--menu-font);
+    color: var(--default-color);
+}
+
+.total-section .customer-message textarea {
+    padding: 8px;
+    resize: none;
+    font-style: italic;
+    max-width: 610px;
+    width: 100%;
+    height: 200px;
+}
+
+.total-section .order-total-section {
+    padding: 25px;
+    align-content: end;
+    text-align: right;
+}
+
+
+.total-section .order-total-section p {
+    color: rgba(0, 0, 0, .54);
+}
+
+.total-section .order-total-section span {
+    font-family: var(--menu-font);
+    color: var(--accent-color);
+}
+
+.total-section .order-total-section .total {
+    font-size: 23px;
+}
+
+#orderSection {
+    margin-top: 12px;
+    background-color: var(--white);
+}
+
+#orderSection .payment-method {
+    display: flex;
+    align-items: center;
+    border-bottom: .0625rem solid rgba(0, 0, 0, .05);
+    padding: 25px;
+}
+
+.payment-method h2 {
+    margin-right: 10px;
+    color: #222;
+    font-size: 1.125rem;
+}
+
+.payment-method button {
+    position: relative;
+    margin: 10px 8px 0 0;
+    border: 1px solid rgba(0, 0, 0, .09);
+    padding: 4px 12px;
+    height: 2.5rem;
+    background: var(--white);
+    color: var(--default-color);
+    overflow: hidden;
+}
+
+.payment-method .payment-method-btn .tick-btn {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    width: fit-content;
+}
+
+.payment-method .payment-method-btn.active .tick-btn::before {
+    content: "";
+    border: .9375rem solid transparent;
+    border-bottom: .9375rem solid var(--accent-color, #ee4d2d);
+    bottom: 0;
+    content: "";
+    position: absolute;
+    right: -.9375rem;
+}
+
+.payment-method-btn .tick-btn i {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    font-size: 10px;
+    color: var(--white);
+}
+
+.payment-method .payment-method-btn.active {
+    border: 1px solid var(--accent-color);
+    color: var(--accent-color);
+}
+
+
+
+#orderSection #totalToPay {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 3px dotted var(--gray);
+}
+
+#totalToPay .total-row {
+    text-align: right;
+}
+
+
+
+#placeOrderBtnWrapper {
+    display: flex;
+    align-items: center;
+    padding: 25px;
+    background-color: var(--white);
+}
+
+#placeOrderBtnWrapper .greating {
+    font-family: var(--menu-font);
+}
+
+#placeOrderBtnWrapper button {
+    border-radius: unset;
+}
+
+#totalToPay .price {
+    font-size: 20px;
+    font-family: var(--menu-font);
+    font-weight: 500;
+}
+
+/* Styling for displaying board of delivery Information list */
+
+#deliveryInforList {
+    position: fixed;
+    inset: 0;
+    background-color: color-mix(in srgb, var(--default-color), transparent 50%);
+/*    opacity: 0;
+    visibility: hidden;*/
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 999999;
+}
+
+#deliveryInforList #addressList,
+#deliveryInforList #addForm,
+#deliveryInforList #updateForm{
+    height: 600px;
+    position: relative;
+    width: 500px;
+    overflow: auto;
+    display: flex;
+    flex-direction: column;
+    background-color: #fff;
+    border-radius: 2px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, .54);
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+}
+
+#addressList .address-title {
+    border-bottom: 1px solid rgba(0, 0, 0, .09);
+    box-sizing: border-box;
+    font-size: 1rem;
+    font-weight: 500;
+    height: 56px;
+    line-height: 1.5rem;
+    padding: 16px 24px;
+    display: flex;
+    align-items: center;
+}
+
+#addressList .address-title div {
+    font-family: var(--menu-font);
+}
+
+#addressList .address-content {
+    flex: 1;
+    overflow: scroll;
+    padding: 0px 24px 88px;
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+.address-content .cus-infor {
+    padding: 16px 0;
+    display: flex;
+    cursor: default;
+}
+
+.cus-infor .select-infor-btn {
+    padding-right: 4px;
+}
+
+.cus-infor .select-btn {
+    align-items: center;
+    margin-right: 8px;
+    border: 2px solid rgba(0, 0, 0, .26);
+    border-radius: 100%;
+    display: flex;
+    height: 18px;
+    justify-content: center;
+    width: 18px;
+    cursor: pointer;
+}
+
+.cus-infor .select-btn.active {
+    border-color: var(--accent-color);
+}
+
+.cus-infor .select-btn div {
+    background: var(--accent-color);
+    border-radius: 100%;
+    height: 6px;
+    opacity: 0;
+    width: 6px;
+}
+
+.cus-infor .select-btn.active div {
+    opacity: 1;
+}
+
+.cus-infor .right-section {
+    min-width: 0;
+    width: 100%;
+}
+
+
+.cus-infor .right-section .cus-contact {
+    display: flex;
+    align-items: center;
+    line-height: 1;
+}
+
+.cus-infor .cus-contact .separate {
+/*    border-left: .5px solid rgba(0, 0, 0, .26);*/
+    margin: 0 8px;
+}
+
+.cus-infor .cus-contact .name {
+    color: var(--default-color);
+    font-family: var(--menu-font);
+}
+
+.cus-infor .cus-contact .phone-name-wrapper {
+    display: flex;
+    flex: 1;
+    align-items: center;
+}
+
+.cus-infor .cus-contact .phone {
+    color: rgba(0, 0, 0, .54);
+}
+
+.cus-infor .cus-contact button {
+    margin-left: auto;
+    background: none;
+    border: 0;
+    color: #08f;
+    outline: none;
+    padding: 4px;
+    white-space: nowrap;
+    font-size: 14px;
+}
+
+.cus-infor .right-section .address {
+    display: flex;
+    font-size: .875rem;
+    line-height: 1.25rem;
+    color: rgba(0, 0, 0, .54);
+    max-width: 55%;
+    word-break: break-word;
+    overflow-wrap: break-word;
+}
+
+.cus-infor .default-wrapper {
+    display: flex;
+    margin-top: 6px;
+}
+
+.cus-infor .default-wrapper span {
+    display: inline-block;
+    border: 1px solid var(--accent-color);
+    padding: 2px 4px;
+    color: var(--accent-color);
+    font-size: 14px;
+}
+
+.address-content .cus-infor {
+    background: #fff;
+    border-bottom: 1px solid rgba(0, 0, 0, .09);
+}
+
+.address-content .cus-infor:last-of-type {
+    border: unset;
+}
+
+.address-content .add-address-btn {
+    border: 1px solid rgba(0, 0, 0, .09);
+    box-shadow: 0 1px 1px rgba(0, 0, 0, .03);
+    color: rgba(0, 0, 0, .65);
+    font-size: 1rem;
+    height: 40px;
+    line-height: 1.5rem;
+    background-color: #fff;
+    padding: 10px;
+    display: flex;
+    align-items: center;
+}
+
+.address-content .add-address-btn i {
+    margin-right: 8px;
+}
+
+.address-content .add-address-btn:hover {
+    background-color: rgba(0, 0, 0, .02);
+}
+
+
+#addressList .action-btn-wrapper {
+    background: linear-gradient(hsla(0, 0%, 100%, .7), #fff);
+    border-top: 1px solid rgba(0, 0, 0, .09);
+    bottom: 0;
+    height: 64px;
+    left: 0;
+    padding: 0 24px;
+    position: absolute;
+    right: 0;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+#addressList .action-btn-wrapper button {
+    border-radius: unset;
+}
+
+#addressList .action-btn-wrapper button:first-child {
+    border: 1px solid rgba(0, 0, 0, .09);
+    background-color: var(--white);
+    color: var(--default-color);
+}
+
+/* Styling for add new infor address form -------------------------------------------------------------------- */
+
+#deliveryInforList #addForm,
+#deliveryInforList #updateForm {
+    padding: 24px;
+    display: block;
+}
+
+#addForm .form-title,
+#updateForm .form-title {
+    align-items: center;
+    display: flex;
+    font-size: 20px;
+    font-family: var(--menu-font);
+}
+
+#addressForm .form-wrapper,
+#updateForm .form-wrapper {
+    padding-top: 15px;
+}
+
+#addressForm .form-wrapper .name-phone-form,
+#updateForm .form-wrapper .name-phone-form{
+    display: flex;
+    gap: 10px;
+    width: 100%;
+
+}
+
+.form-wrapper .name-phone-form .name-input-wrapper,
+.form-wrapper .name-phone-form .phone-input-wrapper {
+    flex: 1;
+}
+
+.form-wrapper .name-phone-form input {
+    background-color: transparent;
+    border: 1px solid rgba(0, 0, 0, .14);
+    box-sizing: border-box;
+    color: #222;
+    flex: 1;
+    font-size: 14px;
+    height: 38px;
+    min-width: 0;
+    padding: 10px;
+    width: 100%;
+}
+
+/* Styling for address select dropdown */
+
+/* Wrapper form */
+form.address-picker {
+    max-width: 500px;
+    margin: 30px auto;
+    padding: 20px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    font-family: Arial, sans-serif;
+    background-color: #fff;
+}
+
+form.address-picker label {
+    display: block;
+    margin: 12px 0 6px;
+    font-weight: bold;
+}
+
+/* Input fields */
+form.address-picker input[type="text"] {
+    width: 100%;
+    padding: 8px 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 15px;
+    box-sizing: border-box;
+    margin-bottom: 8px;
+}
+
+/* Custom select wrapper */
+.custom-select-wrapper {
+    position: relative;
+    margin-bottom: 10px;
+    cursor: pointer;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    background: #f9f9f9;
+    user-select: none;
+}
+
+.custom-select-wrapper.disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+.custom-select-wrapper .selected {
+    padding: 10px 12px;
+    font-size: 15px;
+    color: #333;
+}
+
+/* Dropdown list */
+.custom-select-wrapper .select-list {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    max-height: 250px;
+    overflow-y: auto;
+    background: white;
+    border: 1px solid #ccc;
+    border-top: none;
+    z-index: 999;
+    display: none;
+    width: 100%;
+    text-align: left;
+}
+
+.custom-select-wrapper .select-list.show {
+    display: block;
+}
+
+/* Dropdown items */
+.custom-select-wrapper .select-list li {
+    padding: 10px 12px;
+    font-size: 14px;
+    border-bottom: 1px solid #eee;
+    text-align: left;
+    transition: background 0.2s ease;
+    cursor: pointer;
+}
+
+.custom-select-wrapper .select-list li:hover {
+    background: #f0f0f0;
+}
+
+/* Submit button */
+form.address-picker button[type="submit"] {
+    margin-top: 10px;
+    background-color: #f05123;
+    color: white;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 6px;
+    font-size: 15px;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+form.address-picker button[type="submit"]:hover {
+    background-color: #d9431c;
+}
+
+/* Error message */
+#errorMsg {
+    margin-top: 5px;
+    color: var(--accent-color);
+    font-size: 14px;
+}
+
+/* Responsive (optional) */
+@media (max-width: 500px) {
+    .custom-select-wrapper .selected,
+    .custom-select-wrapper .select-list li {
+        font-size: 14px;
+    }
+}
+
+
+#addressForm .checkbox-wrapper,
+#updateForm .checkbox-wrapper {
+    display: flex;
+    align-items: center;
+}
+
+#addressForm .checkbox-wrapper .checkbox-box,
+#updateForm .checkbox-wrapper .checkbox-box{
+    border: 1px solid rgba(0, 0, 0, .14);
+    border-radius: 2px;
+    box-shadow: inset 0 2px 0 0 rgba(0, 0, 0, .02);
+    flex-shrink: 0;
+    height: 20px;
+    margin-right: 8px;
+    position: relative;
+    text-align: center;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    user-select: none;
+    width: 20px;
+}
+
+
+#addressForm .checkbox-box:hover,
+#updateForm .checkbox-box:hover {
+    box-shadow: inset 0 2px 1px 0 rgba(0, 0, 0, .09);
+}
+
+#addressForm .checkbox-box.selected,
+#updateForm .checkbox-box.selected {
+    border: unset;
+    border-radius: 2px;
+}
+
+#addressForm .checkbox-box .marked,
+#updateForm .checkbox-box .marked {
+    opacity: 0;
+    visibility: hidden;
+}
+
+
+#addressForm .checkbox-box.selected .marked,
+#updateForm .checkbox-box.selected .marked {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 2px;
+    font-size: 14px;
+    background-color: var(--accent-color);
+    color: var(--white);
+    opacity: 1;
+    visibility: visible;
+}
+
+#addressForm .action-btn,
+#updateForm .action-btn {
+    background-color: #fff;
+    bottom: 0;
+    height: 64px;
+    left: 0;
+    padding: 0 24px;
+    position: absolute;
+    right: 0;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+#addressForm .action-btn #getBackBtn,
+#updateForm .action-btn #getBackBtn{
+    border-radius: unset;
+    border: 1px solid rgba(0, 0, 0, .09);
+    background-color: var(--white);
+    color: var(--default-color);
+}
+
+#addressForm .action-btn #submitBtn,
+#updateForm .action-btn #submitBtn{
+     border-radius: unset;
+}
+
+/* Styling for error message */
+#addressForm .errorMessage,
+#updateForm .errorMessage {
+    font-size: 14px;
+    color: var(--accent-color);
+    font-style: italic;
+}
+
+#addressForm #emptyField,
+#updateForm #emptyField {
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+#phoneError {
+    margin-top: -10px;
+    margin-bottom: 10px;
+}
+
+#updateAddressForm .checkbox-wrapper.isDefault {
+    position: relative;
+}
+
+#updateAddressForm .checkbox-wrapper.isDefault::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-color: color-mix(in srgb, var(--white), transparent 20%);
+    cursor: no-drop;
+    z-index: 5;
+}
+
+#updateAddressForm .checkbox-wrapper .set-default-message {
+    position: absolute;
+    z-index: 6;
+    font-size: 14px;
+    line-height: 1.2;
+    max-width: 60%;
+    background-color: #FFF;
+    border: 1px solid lightgray;
+    padding: 20px;
+    top: -390%;
+    transition: all 0.3s;
+    opacity: 0;
+    visibility: hidden;
+    text-align: center;
+}
+
+#updateAddressForm .checkbox-wrapper.isDefault:hover .set-default-message {
+    opacity: 1;
+    visibility: visible;
+    top: -470%;
+}
+
+#orderSection #totalToPay .delivery-time {
+    padding: 25px;
+}
+
+#orderSection #totalToPay .select-time {
+    flex: 1;
+    max-width: 80%;
+}
+
+#orderSection #totalToPay .delivery-time {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+#totalToPay .delivery-time .delivery-time-warning {
+    position: relative;
+}
+
+#orderSection #totalToPay #deliveryTime {
+    border-radius: 2px;
+    padding: 10px;
+    font-family: var(--menu-font);
+    font-size: 15px;
+    font-style: italic;
+}
+
+#orderSection #totalToPay .time-input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+#orderSection #totalToPay .delivery-time i {
+    position: absolute;
+    cursor: pointer;
+    font-size: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    right: 8px;
+    color: color-mix(in srgb, var(--default-color), transparent 20%);
+}
+
+#orderSection #totalToPay .delivery-time button {
+    border-radius: 2px;
+    position: absolute;
+    right: -42px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 18px;
+    height: 100%;
+}
+
+.flatpickr-calendar.animate.open {
+    width: 204px;
+}
+
+.flatpickr-time input {
+    font-weight: bold;
+    font-family: var(--menu-font);
+    font-size: 16px;
+    font-style: italic;
+}
+
+#orderSection .total-row-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    border-left: 3px dotted var(--gray);
+    padding: 25px;
+}
+
+#placeOrderBtnWrapper .policy-wrapper {
+    flex: 1;
+}
+
+.policy-wrapper .greating {
+    margin-top: 8px;
+}
+
+.policy-wrapper .policy {
+    font-family: var(--menu-font);
+}
+
+.policy-wrapper .policy #policyAction {
+    font-style: italic;
+    text-decoration: underline;
+    color: #08f;
+    cursor: pointer;
+}
+
+
+#BfoodBookingPolicyWrapper,
+#timeMessage {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s;
+}
+
+#BfoodBookingPolicyWrapper {
+    z-index: 10;
+}
+
+#timeMessage {
+    background-color: color-mix(in srgb, var(--default-color), transparent 50%);
+}
+
+#BfoodBookingPolicyWrapper.active,
+#timeMessage.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+#BfoodBookingPolicyWrapper #bookingPolicy {
+    height: 600px;
+    position: relative;
+    width: 500px;
+    overflow: auto;
+    display: flex;
+    flex-direction: column;
+    background-color: #fff;
+    border-radius: 2px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, .54);
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    padding-bottom: 30px;
+}
+
+#bookingPolicy h2 {
+    border-bottom: 1px solid rgba(0, 0, 0, .09);
+    box-sizing: border-box;
+    font-size: 1rem;
+    font-weight: 500;
+    height: 56px;
+    line-height: 1.5rem;
+    padding: 16px 0;
+    display: flex;
+    align-items: center;
+    font-family: var(--menu-font);
+    margin-bottom: 23px;
+}
+
+#bookingPolicy .policy-content {
+    padding: 20px;
+    padding-bottom: 64px;
+    scrollbar-width: thin;
+    overflow: scroll;
+    overflow-x: hidden;
+}
+
+#bookingPolicy ul {
+    list-style-type: disc;
+}
+
+#bookingPolicy ul li {
+    padding: 10px;
+}
+
+#bookingPolicy .main-policy-item ul {
+    list-style-type: circle;
+}
+
+#bookingPolicy .main-policy-item ul li {
+    font-size: 15px;
+    color: color-mix(in srgb, var(--default-color), transparent 20%);
+    font-style: italic;
+}
+
+#bookingPolicy ul .note {
+    font-family: var(--menu-font);
+}
+
+#bookingPolicy .last-message {
+    font-family: var(--menu-font);
+    font-style: italic;
+    color: var(--accent-color);
+}
+
+#bookingPolicy .btn-wrapper {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding: 23px;
+    background: linear-gradient(hsla(0, 0%, 100%, .7), #fff);
+    border-top: 1px solid rgba(0, 0, 0, .09);
+}
+
+#bookingPolicy .btn-wrapper button {
+    border-radius: unset;
+}
+
+#totalToPay .delivery-time h2 {
+    margin-right: 10px;
+    color: #222;
+    font-size: 1.125rem;
+}
+
+
+#timeMessage .message-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 20px;
+    width: 420px;
+    background-color: var(--white);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, .54);
+}
+
+#timeMessage .message-wrapper p {
+    padding: 20px 0 32px;
+    text-align: center;
+    font-size: 18px;
+    font-family: var(--menu-font);
+}
+
+#timeMessage .message-wrapper a {
+    border-radius: unset;
+    width: 100%;
+}
+
+#timeMessage .btn-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+#timeMessage .btn-wrapper a {
+    text-align: center;
+}
+
+#timeMessage .policy-message span {
+    font-style: italic;
+    text-decoration: underline;
+    color: #08f;
+    cursor: pointer;
+}
+
+/* Styling for place order loading */
+
+#placeOrderLoading {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 999;
+    background-color: rgba(255, 255, 255, 0.4);
+    backdrop-filter: blur(2px);
+    transition: all 0.3s;
+/*    opacity: 0;
+    visibility: hidden;*/
+}
+
+/*#placeOrderLoading.show {
+    visibility: visible;
+    opacity: 1;
+}*/
+
+#placeOrderLoading .loading-wrapper {
+    padding: 32px;
+    background-color: var(--white);
+    box-shadow: 0px 0 18px rgba(0, 0, 0, 0.1);
+}
+
+#placeOrderLoading .loading-wrapper .loading-message {
+    font-family: var(--menu-font);
+    font-size: 18px;
+    text-align: center;
+}
+
+#placeOrderLoading .loading-icon-wrapper {
+    margin-top: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+} 
+
+#placeOrderLoading .loading-icon-wrapper .dot {
+    margin: 0 4px;
+    border-radius: 50%;
+    width: 10px;
+    height: 10px;
+    background-color: var(--accent-color);
+    animation: upAndDown 1.8s ease-in-out infinite;
+}
+
+#placeOrderLoading .loading-icon-wrapper .dot:nth-child(1) {
+    animation-delay: 0.2s;
+}
+
+#placeOrderLoading .loading-icon-wrapper .dot:nth-child(2) {
+    animation-delay: 0.3s;
+}
+
+#placeOrderLoading .loading-icon-wrapper .dot:nth-child(3) {
+    animation-delay: 0.4s;
+}
+
+@keyframes upAndDown {
+    0%, 44% {
+        transform: translateY(0);
+    }
+    22% {
+        opacity: 0.4;
+        transform: translateY(-4px);
+    }
+    44% {
+        opacity: 0.2;
+    }
+
+}

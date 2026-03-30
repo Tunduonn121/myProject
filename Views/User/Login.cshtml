@@ -1,0 +1,64 @@
+﻿
+@{
+    ViewBag.Title = "Login";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    ViewBag.ControllerName = ViewContext.RouteData.Values["controller"].ToString();
+    ViewBag.ActionName = ViewContext.RouteData.Values["action"].ToString();
+}
+
+
+<link rel="stylesheet" href="~/Content/userSection.css" />
+
+<section id="login" class="main-section">
+
+    <div class="container">
+        <div class="login-form-wrapper">
+            <div class="aside-form">
+                <h2>Login</h2>
+                <div class="preview">
+                    <div class="preview-image">
+                        <img src="~/Content/images/customers/imgAsideOfLoginPage.jpg" id="customerCoverDisplay" alt="" />
+                    </div>
+
+                    <p>Hey foodie! Let’s cook up something awesome!</p>
+                </div>
+            </div>
+
+            @using (Html.BeginForm("Login", "User", FormMethod.Post, new { enctype = "multipart/form-data", id = "loginForm" }))
+            {
+                @Html.AntiForgeryToken();
+
+                <p class="error-message" id="accountError"></p>
+
+                <div class="form-group">
+                    <p class="error-message" id="phoneError"></p>
+                    <input type="tel" name="Phone" placeholder="Your Phone Number" required maxlength="11" />
+                </div>
+                <div class="form-group">
+                    <p class="error-message" id="customerPasswordError"></p>
+                    <div class="password-wrapper">
+                        <input class="passwordInput" type="password" name="CustomerPassword" placeholder="Enter Password" required maxlength="20" />
+                        <div class="eye-icon-wrapper">
+                            <i class="fa-solid fa-eye"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <p class="forgot-passowrd-message"><a href="@Url.Action("ForgotPassword", "Account")">Forgot Passowrd?</a></p>
+
+                <button type="submit" class="red-btn">Login</button>
+
+                <div class="other-suggest">
+                    <p>Don’t have an account? <a href="@Url.Action("Register", "User")"> Register here</a></p>
+                    <p><a href="@Url.Action("GuestLogin", "User")">Continue as guest</a>— no account needed.</p>
+                </div>
+            }
+        </div>
+    </div>
+
+</section>
+
+@section Scripts {
+    <script src="~/Scripts/login.js"></script>
+}

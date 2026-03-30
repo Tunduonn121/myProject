@@ -1,0 +1,170 @@
+﻿@model IEnumerable<myProject.Models.Chef>
+@{
+    ViewBag.Title = "About";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    ViewBag.BannerTitle = "About Us";
+    ViewBag.BannerText = "We take pride in serving fresh and flavorful dishes 🌿 " +
+                "made from high-quality ingredients 🥕🥩. With a true passion for cuisine ❤️, " +
+                "we don’t just serve meals — we create unforgettable dining experiences for every guest ✨." +
+                "👉 Come taste the difference at our restaurant today!\";";
+    ViewBag.BannerButtonMessage = "Let See Now";
+    ViewBag.BannerButtonNavTo = "#about";
+
+    ViewBag.ControllerName = ViewContext.RouteData.Values["controller"].ToString();
+    ViewBag.ActionName = ViewContext.RouteData.Values["action"].ToString();
+}
+
+<section id="about" class="main-section">
+    <section>
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 col-md-6 col-sm-12">
+                    <img src="~/Content/images/foods/food11.jpg" />
+                </div>
+
+                <div class="col-lg-6 col-md-6 col-sm-12">
+                    <div class="section-title text-left" data-aos="fade-up" style="padding: unset; margin-bottom: 16px;">
+                        <h2>About Our Restaurant</h2>
+                        <p>We Provide <span class="description-title">Good Food For Your Family!</span></p>
+                    </div>
+
+                    <div class="about-restaurant-text-wrapper" data-aos="fade-up">
+                        <p>
+                            At our restaurant, we believe that every meal should be a delightful experience.
+                            That’s why we use only the freshest ingredients, carefully selected to bring out
+                            the best flavors in every dish. Whether you’re here for a quick bite or a hearty
+                            meal with loved ones, we ensure each plate is prepared with love and passion.
+                        </p>
+                        <p>
+                            Good food brings people together, and we take pride in serving dishes that not
+                            only satisfy your hunger but also create lasting memories. Our chefs craft each
+                            recipe with a perfect balance of taste and nutrition, ensuring that every bite
+                            is both delicious and wholesome. Come and enjoy a dining experience where quality
+                            meets comfort!
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="main-section">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <h2>Services We Offer</h2>
+                <p>Our <span class="description-title">Best Services</span></p>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 col-md-4 col-sm-12" data-aos="fade-up">
+                    <div class="services-content-wrapper">
+                        <p class="service-icon-wrapper">
+                            <i class="fa-regular fa-chess-rook"></i>
+                        </p>
+                        <a href="#chefs" class="title-wrapper">Best Chef</a>
+                        <p>
+                            Our chefs are experienced professionals with a passion
+                            for culinary excellence. With their expertise and creativity,
+                            they craft delicious dishes that not only satisfy your taste
+                            buds but also elevate your dining experience.
+                        </p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-4 col-sm-12" data-aos="fade-up" data-aos-delay="200">
+                    <div class=" services-content-wrapper has-box-shadow">
+                        <p class="service-icon-wrapper">
+                            <i class="fa-solid fa-utensils"></i>
+                        </p>
+                        @*@Html.ActionLink("Quality Food", "Menu", "Menu", "",  new { @class = "title-wrapper" })*@
+                        <a href="@Url.Action("Menu","Menu")#menu" class="title-wrapper">Quality Food</a>
+                        <p>
+                            We are committed to using only the freshest and highest-quality
+                            ingredients in every dish. Every meal is carefully prepared to
+                            ensure rich flavors, perfect textures, and a delightful balance of taste and nutrition.
+                        </p>
+                    </div>
+
+                </div>
+                <div class="col-lg-4 col-md-4 col-sm-12" data-aos="fade-up" data-aos-delay="300">
+                    <div class="services-content-wrapper">
+                        <p class="service-icon-wrapper">
+                            <i class="fa-solid fa-kitchen-set"></i>
+                        </p>
+                        <a href="#desc-video" class="title-wrapper">Perfect Cook</a>
+                        <p>
+                            Cooking is both a skill and an art, and our chefs master both with
+                            dedication and precision. Each dish is thoughtfully prepared,
+                            combining flavors, techniques, and fresh ingredients to create a
+                            truly satisfying and memorable dining experience.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="chefs main-section" id="chefs">
+
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <h2>chefs</h2>
+                <p>Our <span class="description-title">Proffesional Chefs</span></p>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="row">
+                @foreach (var item in Model)
+                {
+                    <div class="col-lg-4 col-md-4 col-sm-12" data-aos="fade-up">
+                        <div class="team-member">
+                            <div class="team-img">
+                                <img src="/@item.ChefCover" />
+
+                                <div class="social-infor">
+                                    <a href="https://x.com/?lang=en" target="_blank"><i class="fa-brands fa-x-twitter"></i></a>
+                                    <a href="https://www.facebook.com/profile.php?id=100027195722927&locale=vi_VN" target="_blank"><i class="fa-brands fa-facebook"></i></a>
+                                    <a href="https://www.instagram.com/?hl=en" target="_blank"><i class="fa-brands fa-instagram"></i></a>
+                                    <a href="https://www.linkedin.com/" target="_blank"><i class="fa-brands fa-linkedin"></i></a>
+                                </div>
+                            </div>
+
+                            <div class="member-info">
+                                <h4>@item.ChefName</h4>
+                                <span>@item.Position</span>
+                                <p>
+                                    @item.Specialty
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </section>
+</section>
+
+<section class="main-section" id="desc-video">
+    <div class="container">
+        <div class="video-img-wrapper">
+            <img src="~/Content/images/commonView/chef.jpg" />
+            <div class="play-btn" id="playVideoAboutSection"></div>
+        </div>
+    </div>
+
+    <div class="video-wrapper">
+        <button><i class="fa-solid fa-xmark"></i></button>
+        <video controls>
+            <source src="~/Content/videos/Food Promo Video - Manual Mode Productions.mp4" type="video/mp4" />
+        </video>
+    </div>
+</section>
+
+@section Scripts {
+    <script src="~/Scripts/aboutSection.js"></script>
+}
+
+

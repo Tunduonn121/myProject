@@ -1,0 +1,207 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ordesignerObjectsDiagram dslVersion="1.0.0.0" absoluteBounds="0, 0, 13.125, 15.25" name="dbBFood">
+  <DataContextMoniker Name="/dbBFoodDataContext" />
+  <nestedChildShapes>
+    <classShape Id="482bbdf4-d829-4254-80be-da6d230c84b3" absoluteBounds="10.625, 0.5, 2, 1.7708968098958331">
+      <DataClassMoniker Name="/dbBFoodDataContext/FeedBack" />
+      <nestedChildShapes>
+        <elementListCompartment Id="c54cfb4c-8328-48b5-8511-30cdfaf83944" absoluteBounds="10.64, 0.96, 1.9700000000000002, 1.2108968098958333" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="b743b78d-3afb-4705-93bb-9602831d958d" absoluteBounds="5.5, 6.5, 2, 1.9631982421875">
+      <DataClassMoniker Name="/dbBFoodDataContext/EventBooking" />
+      <nestedChildShapes>
+        <elementListCompartment Id="f0ce43ed-211a-4897-800e-1ee9e9a76038" absoluteBounds="5.5150000000000006, 6.96, 1.9700000000000002, 1.4031982421875" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="18731a8f-18e5-446e-8653-b5c8e889b20d" absoluteBounds="1.5, 11.25, 2, 1.7708968098958331">
+      <DataClassMoniker Name="/dbBFoodDataContext/EventRestaurant" />
+      <nestedChildShapes>
+        <elementListCompartment Id="30a169bd-16b8-4994-a965-73878a662384" absoluteBounds="1.5150000000000006, 11.71, 1.9700000000000002, 1.2108968098958333" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="9367b972-8130-465b-9cd7-b58bbeff0803" absoluteBounds="4.5, 10.5, 2, 2.3478011067708335">
+      <DataClassMoniker Name="/dbBFoodDataContext/EventBookingDetail" />
+      <nestedChildShapes>
+        <elementListCompartment Id="7c5070b4-4ece-40f2-929b-541243b71893" absoluteBounds="4.5150000000000006, 10.96, 1.9700000000000002, 1.7878011067708335" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <associationConnector edgePoints="[(6 : 8.4631982421875); (6 : 10.5)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/dbBFoodDataContext/EventBooking/EventBooking_EventBookingDetail" />
+      <nodes>
+        <classShapeMoniker Id="b743b78d-3afb-4705-93bb-9602831d958d" />
+        <classShapeMoniker Id="9367b972-8130-465b-9cd7-b58bbeff0803" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(3.5 : 12.0489005533854); (4.5 : 12.0489005533854)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/dbBFoodDataContext/EventRestaurant/EventRestaurant_EventBookingDetail" />
+      <nodes>
+        <classShapeMoniker Id="18731a8f-18e5-446e-8653-b5c8e889b20d" />
+        <classShapeMoniker Id="9367b972-8130-465b-9cd7-b58bbeff0803" />
+      </nodes>
+    </associationConnector>
+    <classShape Id="b52d8413-704f-4ae0-a1e2-d2124583b095" absoluteBounds="7.875, 13.25, 2, 1.7708968098958331">
+      <DataClassMoniker Name="/dbBFoodDataContext/Chef" />
+      <nestedChildShapes>
+        <elementListCompartment Id="90a34831-3616-41a3-a460-3ed436ce0c98" absoluteBounds="7.8900000000000006, 13.71, 1.9700000000000002, 1.2108968098958333" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <associationConnector edgePoints="[(7.875 : 14.1354484049479); (5.5 : 14.1354484049479); (5.5 : 12.8478011067708)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/dbBFoodDataContext/Chef/Chef_EventBookingDetail" />
+      <nodes>
+        <classShapeMoniker Id="b52d8413-704f-4ae0-a1e2-d2124583b095" />
+        <classShapeMoniker Id="9367b972-8130-465b-9cd7-b58bbeff0803" />
+      </nodes>
+    </associationConnector>
+    <classShape Id="37f5a735-c144-40ba-8507-dfbc538fd327" absoluteBounds="1, 4.625, 2, 1.7708968098958331">
+      <DataClassMoniker Name="/dbBFoodDataContext/BookingDetail" />
+      <nestedChildShapes>
+        <elementListCompartment Id="13d40146-2c05-4022-ade4-03e1f38f0820" absoluteBounds="1.0150000000000001, 5.085, 1.9700000000000002, 1.2108968098958333" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="b96d3dec-05dc-4478-bd10-f1806567a911" absoluteBounds="2.125, 1, 2, 2.7324039713541666">
+      <DataClassMoniker Name="/dbBFoodDataContext/Booking" />
+      <nestedChildShapes>
+        <elementListCompartment Id="90ce61a0-ae70-44e3-bbe1-66fad1c96810" absoluteBounds="2.14, 1.46, 1.9700000000000002, 2.1724039713541665" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <associationConnector edgePoints="[(2.5625 : 3.73240397135417); (2.5625 : 4.625)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/dbBFoodDataContext/Booking/Booking_BookingDetail" />
+      <nodes>
+        <classShapeMoniker Id="b96d3dec-05dc-4478-bd10-f1806567a911" />
+        <classShapeMoniker Id="37f5a735-c144-40ba-8507-dfbc538fd327" />
+      </nodes>
+    </associationConnector>
+    <classShape Id="b654df44-87cd-45c9-9144-6653f07a806d" absoluteBounds="10.875, 2.875, 2, 1.9631982421875">
+      <DataClassMoniker Name="/dbBFoodDataContext/BookingTableMenuDetail" />
+      <nestedChildShapes>
+        <elementListCompartment Id="2b1cd5c3-6d90-4103-89b7-fbd16cafe9f5" absoluteBounds="10.89, 3.335, 1.9700000000000002, 1.4031982421875" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="b18d9bef-76d6-49d3-a134-1480456a305b" absoluteBounds="7.625, 5.875, 2, 1.5785953776041666">
+      <DataClassMoniker Name="/dbBFoodDataContext/TimeSlot" />
+      <nestedChildShapes>
+        <elementListCompartment Id="569f883e-8233-40b6-b036-05e7d750046f" absoluteBounds="7.6400000000000006, 6.335, 1.9700000000000002, 1.0185953776041665" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="2b91b02c-db60-4dc9-95a2-6fab4b022fba" absoluteBounds="9.875, 7.625, 2, 1.7708968098958331">
+      <DataClassMoniker Name="/dbBFoodDataContext/TableRestaurant" />
+      <nestedChildShapes>
+        <elementListCompartment Id="58d3d8cd-5888-4a27-9b1e-7ae3e168de25" absoluteBounds="9.89, 8.085, 1.9700000000000002, 1.2108968098958333" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="81815bdb-4b1d-4d59-b6c2-07012292704f" absoluteBounds="9.875, 5.75, 2, 1.3862939453125">
+      <DataClassMoniker Name="/dbBFoodDataContext/BookingTableDetail" />
+      <nestedChildShapes>
+        <elementListCompartment Id="484a33a6-dded-41cf-9fc3-fbb336e2fc0b" absoluteBounds="9.89, 6.21, 1.9700000000000002, 0.8262939453125" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <associationConnector edgePoints="[(10.875 : 7.625); (10.875 : 7.1362939453125)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/dbBFoodDataContext/TableRestaurant/TableRestaurant_BookingTableDetail" />
+      <nodes>
+        <classShapeMoniker Id="2b91b02c-db60-4dc9-95a2-6fab4b022fba" />
+        <classShapeMoniker Id="81815bdb-4b1d-4d59-b6c2-07012292704f" />
+      </nodes>
+    </associationConnector>
+    <classShape Id="8d5ee2f5-3165-481b-a86c-5ed60b1f1e9f" absoluteBounds="8.25, 1.75, 2, 3.3093082682291666">
+      <DataClassMoniker Name="/dbBFoodDataContext/BookingTable" />
+      <nestedChildShapes>
+        <elementListCompartment Id="c2d082fe-0655-42b6-9552-04e7c818206a" absoluteBounds="8.265, 2.21, 1.9700000000000002, 2.7493082682291665" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <associationConnector edgePoints="[(10.25 : 3.85659912109375); (10.875 : 3.85659912109375)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/dbBFoodDataContext/BookingTable/BookingTable_BookingTableMenuDetail" />
+      <nodes>
+        <classShapeMoniker Id="8d5ee2f5-3165-481b-a86c-5ed60b1f1e9f" />
+        <classShapeMoniker Id="b654df44-87cd-45c9-9144-6653f07a806d" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(10.0625 : 5.05930826822917); (10.0625 : 5.75)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/dbBFoodDataContext/BookingTable/BookingTable_BookingTableDetail" />
+      <nodes>
+        <classShapeMoniker Id="8d5ee2f5-3165-481b-a86c-5ed60b1f1e9f" />
+        <classShapeMoniker Id="81815bdb-4b1d-4d59-b6c2-07012292704f" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(8.9375 : 5.875); (8.9375 : 5.05930826822917)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/dbBFoodDataContext/TimeSlot/TimeSlot_BookingTable" />
+      <nodes>
+        <classShapeMoniker Id="b18d9bef-76d6-49d3-a134-1480456a305b" />
+        <classShapeMoniker Id="8d5ee2f5-3165-481b-a86c-5ed60b1f1e9f" />
+      </nodes>
+    </associationConnector>
+    <classShape Id="9620d8e1-5589-4374-bfd6-adde044a3ff9" absoluteBounds="4.25, 4, 2, 2.1554996744791666">
+      <DataClassMoniker Name="/dbBFoodDataContext/DeliveryInfor" />
+      <nestedChildShapes>
+        <elementListCompartment Id="ad8ad9b4-641c-4e08-b4c9-ef6fad540732" absoluteBounds="4.265, 4.46, 1.9700000000000002, 1.5954996744791665" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <associationConnector edgePoints="[(4.25 : 4); (4.125 : 3.73240397135417)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/dbBFoodDataContext/DeliveryInfor/DeliveryInfor_Booking" />
+      <nodes>
+        <classShapeMoniker Id="9620d8e1-5589-4374-bfd6-adde044a3ff9" />
+        <classShapeMoniker Id="b96d3dec-05dc-4478-bd10-f1806567a911" />
+      </nodes>
+    </associationConnector>
+    <classShape Id="b9178d50-3e47-4bc7-b37c-dd047624ad25" absoluteBounds="5.125, 0.5, 2, 3.1170068359375">
+      <DataClassMoniker Name="/dbBFoodDataContext/Customer" />
+      <nestedChildShapes>
+        <elementListCompartment Id="4d646205-6456-4b78-b871-2f7805c285c3" absoluteBounds="5.14, 0.96, 1.9700000000000002, 2.5570068359375" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <associationConnector edgePoints="[(7.125 : 1.09375); (10.625 : 1.09375)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/dbBFoodDataContext/Customer/Customer_FeedBack" />
+      <nodes>
+        <classShapeMoniker Id="b9178d50-3e47-4bc7-b37c-dd047624ad25" />
+        <classShapeMoniker Id="482bbdf4-d829-4254-80be-da6d230c84b3" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(6.71875 : 3.6170068359375); (6.71875 : 6.5)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/dbBFoodDataContext/Customer/Customer_EventBooking" />
+      <nodes>
+        <classShapeMoniker Id="b9178d50-3e47-4bc7-b37c-dd047624ad25" />
+        <classShapeMoniker Id="b743b78d-3afb-4705-93bb-9602831d958d" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(5.125 : 2.30850341796875); (4.125 : 2.30850341796875)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/dbBFoodDataContext/Customer/Customer_Booking" />
+      <nodes>
+        <classShapeMoniker Id="b9178d50-3e47-4bc7-b37c-dd047624ad25" />
+        <classShapeMoniker Id="b96d3dec-05dc-4478-bd10-f1806567a911" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(7.125 : 2.68350341796875); (8.25 : 2.68350341796875)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/dbBFoodDataContext/Customer/Customer_BookingTable" />
+      <nodes>
+        <classShapeMoniker Id="b9178d50-3e47-4bc7-b37c-dd047624ad25" />
+        <classShapeMoniker Id="8d5ee2f5-3165-481b-a86c-5ed60b1f1e9f" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(5.6875 : 3.6170068359375); (5.6875 : 4)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/dbBFoodDataContext/Customer/Customer_DeliveryInfor" />
+      <nodes>
+        <classShapeMoniker Id="b9178d50-3e47-4bc7-b37c-dd047624ad25" />
+        <classShapeMoniker Id="9620d8e1-5589-4374-bfd6-adde044a3ff9" />
+      </nodes>
+    </associationConnector>
+    <classShape Id="8411a366-2a49-4a28-814f-c501c0d31146" absoluteBounds="3.25, 7, 2, 2.3478011067708335">
+      <DataClassMoniker Name="/dbBFoodDataContext/Drink" />
+      <nestedChildShapes>
+        <elementListCompartment Id="6c3c5cc7-fc48-44ed-9e0c-66c43276f967" absoluteBounds="3.2649999999999997, 7.46, 1.9700000000000002, 1.7878011067708335" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="6699f5e7-b033-4a58-8b5a-6a32e88d3667" absoluteBounds="0.625, 7.875, 2, 2.3478011067708335">
+      <DataClassMoniker Name="/dbBFoodDataContext/Food" />
+      <nestedChildShapes>
+        <elementListCompartment Id="9fb9733b-111c-497e-8cd7-a500772ca367" absoluteBounds="0.64000000000000012, 8.335, 1.9700000000000002, 1.7878011067708335" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <associationConnector edgePoints="[(2.625 : 9.81655110677083); (5.375 : 9.81655110677083); (5.375 : 10.5)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/dbBFoodDataContext/Food/Food_EventBookingDetail" />
+      <nodes>
+        <classShapeMoniker Id="6699f5e7-b033-4a58-8b5a-6a32e88d3667" />
+        <classShapeMoniker Id="9367b972-8130-465b-9cd7-b58bbeff0803" />
+      </nodes>
+    </associationConnector>
+  </nestedChildShapes>
+</ordesignerObjectsDiagram>

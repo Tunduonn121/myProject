@@ -1,0 +1,22 @@
+﻿
+@{
+    ViewBag.Title = "Table Of Bookings";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+<link href="~/Content/vendor/datatables/dataTables.bootstrap4.min.css" rel="stylesheet">
+<link rel="stylesheet" href="~/Content/bookingManagement.css" />
+<div class="container-fluid">
+    <section class="main-section">
+
+        <div id="tableOfAllBookings"></div>
+
+    </section>
+</div>
+@section scripts {
+    <script src="~/Scripts/vendor/jquery/jquery.min.js"></script>
+    <script src="~/Scripts/vendor/datatables/jquery.dataTables.min.js"></script>
+    <script src="~/Scripts/vendor/datatables/dataTables.bootstrap4.min.js"></script>
+    <script src="~/Scripts/js/demo/datatables-demo.js"></script>
+    <script src="~/Scripts/bookingManagement.js"></script>
+}
+

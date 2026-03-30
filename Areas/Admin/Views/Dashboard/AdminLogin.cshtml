@@ -1,0 +1,55 @@
+﻿
+@{
+    ViewBag.Title = "Admin Login";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+<link rel="stylesheet" href="~/Content/userSection.css" />
+<style>
+
+    #wrapper {
+        display: block;
+    }
+
+    .navbar-nav {
+        display: none;
+    }
+
+    .main-section {
+        justify-items: center;
+    }
+
+    #loginForm {
+        border-radius: 12px;
+        box-shadow: 0px 0 18px rgba(0, 0, 0, 0.1);
+        width: 620px;
+        gap: 0;
+    }
+</style>
+
+<section class="main-section">
+        @using (Html.BeginForm("AdminLogin", "Dashboard", new { area = "Admin" }, FormMethod.Post, new { enctype = "multipart/form-data", id = "loginForm"}))
+        {
+            @Html.AntiForgeryToken();
+
+            <p class="error-message" id="accountError"></p>
+
+            <div class="form-group">
+                <p class="error-message" id="phoneError"></p>
+                <input type="tel" name="Phone" placeholder="Your Phone Number" maxlength="11" required />
+            </div>
+            <div class="form-group">
+                <p class="error-message" id="customerPasswordError"></p>
+                <div class="password-wrapper">
+                    <input class="passwordInput" type="password" name="CustomerPassword" maxlength="20" placeholder="Enter Password" required />
+                    <div class="eye-icon-wrapper">
+                        <i class="fa-solid fa-eye"></i>
+                    </div>
+                </div>
+            </div>
+
+            <button type="submit" class="red-btn">Login</button>
+        }
+</section>
+@section scripts {
+    <script src="~/Scripts/adminLogin.js"></script>
+}

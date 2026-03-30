@@ -1,0 +1,1612 @@
+﻿.banner {
+    display: none;
+}
+
+#accountSection {
+    position: relative;
+    background-color: #F5F5F5;
+}
+
+#accountSection .container {
+    margin-left: auto;
+    margin-right: auto;
+    width: 1200px;
+}
+
+.account-wrapper {
+    display: flex;
+    padding: 1.25rem 0 3.125rem;
+}
+
+#brieflyCustomer {
+    border-bottom: 1px solid #efefef;
+    display: flex;
+    padding: 15px 0;
+}
+
+#accountNav {
+    display: block;
+    flex-shrink: 0;
+    width: 180px;
+}
+
+#accountNav nav .list-title {
+    align-items: center;
+    color: rgba(0, 0, 0, .87);
+    display: flex;
+    margin-bottom: .9375rem;
+    -webkit-text-decoration: none;
+    text-decoration: none;
+    transition: all 0.3s;
+}
+
+#accountNav nav .list-title:hover {
+    color: var(--accent-color);
+}
+
+#accountNav nav .list-title span {
+    font-family: var(--menu-font);
+}
+
+#accountNav nav .list-title i {
+    align-items: center;
+    border-radius: 50%;
+    color: #316EBA;
+    display: flex;
+    flex-shrink: 0;
+    height: 1.25rem;
+    justify-content: center;
+    line-height: 1.25rem;
+    margin-right: .625rem;
+    text-align: center;
+    width: 1.25rem;
+}
+
+#accountNav nav .nav-section {
+    display: block;
+    padding: 0 0 .1875rem 2.125rem;
+}
+
+#accountNav nav .nav-section .link-tab {
+    transition: all 0.3s;
+}
+
+#accountNav nav .nav-section .link-tab.active {
+    color: var(--accent-color);
+}
+
+#accountNav nav .nav-section a {
+    color: rgba(0, 0, 0, .87);
+    color: rgba(0, 0, 0, .65);
+    display: block;
+    margin-bottom: .9375rem;
+    -webkit-text-decoration: none;
+    text-decoration: none;
+}
+
+#accountNav nav .nav-section a:hover {
+    color: var(--accent-color);
+}
+
+#brieflyCustomer .avatar {
+    border: .0625rem solid rgba(0, 0, 0, .09);
+    border-radius: 50%;
+    box-sizing: border-box;
+    display: inline-block;
+    height: 50px;
+    position: relative;
+    width: 50px;
+}
+
+#brieflyCustomer .avatar img {
+    border-radius: 50%;
+    height: 50px;
+    width: 50px;
+    object-fit: cover;
+}
+
+#brieflyCustomer .cus-name {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    justify-content: center;
+    overflow: hidden;
+    padding-left: 15px;
+}
+
+#brieflyCustomer .cus-name p {
+    color: #333;
+    font-weight: 600;
+    margin-bottom: 5px;
+    min-height: 1rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-family: var(--menu-font);
+}
+
+#brieflyCustomer .cus-name a {
+    color: #888;
+    -webkit-text-decoration: none;
+    text-decoration: none;
+    text-transform: capitalize;
+    font-size: 14px;
+}
+
+.account-content {
+/*    padding: 0 1.875rem .625rem;*/
+    background: #fff;
+    border-radius: .125rem;
+    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, .13);
+    box-sizing: border-box;
+    flex-grow: 1;
+    margin-left: 1.6875rem;
+    min-width: 0;
+    position: relative;
+    width: 980px;
+}
+
+.account-content.hasOrder {
+    box-shadow: unset;
+}
+
+/* Styling customer's profile section */
+.profile-title-wrapper {
+    border-bottom: .0625rem solid #efefef;
+    padding: 18px 30px;
+}
+
+.profile-title-wrapper h1 {
+    color: #333;
+    font-size: 1.125rem;
+    font-weight: 500;
+    line-height: 1.5rem;
+    margin: 0;
+    text-transform: capitalize;
+    font-family: var(--menu-font);
+}
+
+.profile-title-wrapper p {
+    color: #555;
+    font-size: .875rem;
+    line-height: 1.0625rem;
+    margin-top: .1875rem;
+}
+
+.profile-inner-wrapper {
+    padding-top: 1.875rem;
+    padding-left: 30px;
+    padding-right: 30px;
+    display: flex;
+}
+
+.profile-inner-wrapper .form-wrapper {
+    flex: 1;
+    padding-right: 3.125rem;
+}
+
+#updateProfileForm table {
+    width: 602px;
+    border-collapse: collapse;
+    border-spacing: 0;
+}
+
+#updateProfileForm table td {
+    color: rgba(85, 85, 85, .8);
+    min-width: 20%;
+    overflow: hidden;
+    padding-bottom: 30px;
+    text-align: right;
+    white-space: nowrap;
+}
+
+table > tr {
+    vertical-align: middle;
+}
+
+#updateProfileForm table .input-wrapper {
+    box-sizing: border-box;
+    padding-bottom: 30px;
+    padding-left: 20px;
+    width: 450px;
+}
+
+#updateProfileForm table .input-inner-wrapper {
+    align-items: center;
+    border: 1px solid rgba(0, 0, 0, .14);
+    border-radius: 2px;
+    box-shadow: inset 0 2px 0 rgba(0, 0, 0, .02);
+    box-sizing: border-box;
+    display: flex;
+    height: 40px;
+    overflow: hidden;
+    width: 100%;
+}
+
+#updateProfileForm table .input-wrapper input {
+    background: none;
+    border: 0;
+    filter: none;
+    flex: 1;
+    flex-shrink: 0;
+    outline: none;
+    padding: 12px;
+}
+
+.private-infor {
+    display: flex;
+    align-items: center;
+}
+
+.private-infor p {
+    color: #333;
+    font-size: .875rem;
+}
+
+.private-infor a {
+    padding: 0 4px;
+    background: none;
+    border: 0;
+    color: #05a;
+    font-size: .8125rem;
+    outline: none;
+    -webkit-text-decoration: underline;
+    text-decoration: underline;
+    text-transform: capitalize;
+}
+
+#updateProfileForm button {
+    display: flex;
+}
+
+.profile-cover {
+    border-left: .0625rem solid #efefef;
+    overflow: hidden;
+    width: 17.5rem;
+}
+
+.profile-cover .profile-cover-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.profile-cover .profile-cover-inner .cover-wrapper {
+    height: 6.25rem;
+    margin: 1.25rem 0;
+    position: relative;
+    width: 6.25rem;
+}
+
+.profile-cover-inner .cover-wrapper .show-cover {
+    border-radius: 50%;
+    background-position: 50%;
+    background-repeat: no-repeat;
+    background-size: cover;
+    cursor: pointer;
+    height: 100%;
+    width: 100%;
+}
+
+
+.profile-cover button {
+    background: #fff;
+    border: 1px solid rgba(0, 0, 0, .09);
+    box-shadow: 0 1px 1px 0 rgba(0, 0, 0, .03);
+    color: #555;
+    outline: 0;
+    overflow: visible;
+    position: relative;
+    margin-bottom: 12px;
+}
+
+.profile-cover button:hover {
+    background-color: #F5F5F5;
+    color: var(--default-color);
+}
+
+.profile-cover p {
+    color: #999;
+    font-size: .875rem;
+    line-height: 1.25rem;
+}
+
+#updateProfileForm tr {
+    align-items: center;
+}
+
+#updateProfileForm .error-wrapper {
+    display: flex;
+    justify-content: flex-start;
+    padding-bottom: 4px;
+}
+
+#updateProfileForm .error-message {
+    color: var(--accent-color);
+    word-wrap: break-word;
+    white-space: normal;
+    text-align: left;
+}
+
+
+/* Styling for address section */
+
+.address-title {
+    display: flex;
+    align-items: center;
+    padding: 22px 30px;
+    border-bottom: 1px solid #efefef;
+    box-sizing: border-box;
+    height: 80px;
+}
+
+.address-title h1 {
+    flex: 1;
+    color: #333;
+    font-size: 1.125rem;
+    font-weight: 500;
+    line-height: 1.5rem;
+    font-family: var(--menu-font);
+}
+
+.address-title button {
+    font-size: .875rem;
+    font-weight: 400;
+    height: 40px;
+    padding: 0 20px;
+}
+
+.account-content .title {
+    font-size: 1.125rem;
+    line-height: 1.75rem;
+    margin-bottom: 8px;
+}
+
+#deliveryInforWrapper {
+    background: #fff;
+    padding: 12px 30px 0;
+}
+
+#deliveryInforItems .delivery-item-wrapper {
+    display: flex;
+    padding: 16px 0;
+    background: #fff;
+    border-bottom: 1px solid rgba(0, 0, 0, .09);
+}
+
+#deliveryInforItems .delivery-item-wrapper:last-child {
+    border: unset;
+}
+
+#deliveryInforItems .delivery-item {
+    min-width: 0;
+    width: 100%;
+}
+
+#deliveryInforItems .delivery-item .heading {
+    display: flex;
+    margin-bottom: 4px;
+    justify-content: space-between;
+}
+
+.delivery-item .heading .name-phone-wrapper {
+    display: flex;
+    flex-grow: 1;
+    overflow-x: hidden;
+    margin-right: 8px;
+    align-items: center;
+}
+
+.delivery-item .heading .name-phone-wrapper .separate {
+    color: rgba(0, 0, 0, .26);
+    margin: 0 8px;
+    display: flex;
+}
+
+.delivery-item .heading .name-phone-wrapper .name {
+    font-family: var(--menu-font);
+}
+
+.delivery-item .heading .name-phone-wrapper .phone {
+    color: rgba(0, 0, 0, .54);
+    font-size: .875rem;
+    line-height: 1.25rem;
+}
+
+.delivery-item .heading .unset-border {
+    white-space: nowrap;
+    background: none;
+    border: 0;
+    color: #08f;
+    outline: none;
+    padding: 4px;
+    font-size: 14px;
+}
+
+.delivery-item .heading .action-btn-wrapper {
+    display: flex;
+    justify-content: flex-end;
+    flex-basis: 40px;
+}
+
+.delivery-item .address-card {
+    display: flex;
+    align-items: center;
+    margin-bottom: 4px;
+}
+
+.delivery-item .address-card .customer-address {
+    flex: 1;
+    display: flex;
+}
+
+.address-card .customer-address .address {
+    width: 60%;
+    color: rgba(0, 0, 0, .54);
+    font-size: 14px;
+}
+
+#deliveryContentWrapper {
+    display: flex;
+    flex-direction: column;
+    min-height: 100%;
+    position: relative;
+    padding-bottom: 60px;
+}
+
+.delivery-item .address-card .set-default-wrapper {
+    display: flex;
+}
+
+.delivery-item .address-card .set-default-btn {
+    border: 1px solid rgba(0, 0, 0, .26);
+    box-shadow: 0 1px 1px rgba(0, 0, 0, .03);
+    color: rgba(0, 0, 0, .87);
+    font-size: .875rem;
+    height: 28px;
+    line-height: 1.25rem;
+    min-width: 0;
+    padding: 4px 12px;
+    background-color: #fff;
+}
+
+.delivery-item .address-card .set-default-btn:hover {
+    background-color: rgba(0, 0, 0, .02);
+}
+
+.delivery-item .default-wrapper {
+    display: flex;
+    justify-content: flex-start;
+}
+
+.delivery-item .default-wrapper span {
+    margin-top: 6px;
+    border: .5px solid var(--accent-color);
+    border-radius: 1px;
+    padding: 2px 4px;
+    font-size: 14px;
+    color: var(--accent-color);
+}
+
+#accountSection #boxWrapper {
+    position: fixed;
+    inset: 0;
+    background-color: color-mix(in srgb, var(--default-color), transparent 50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 999999;
+}
+
+
+/** Styling for address box */
+#boxWrapper #addForm,
+#boxWrapper #updateForm {
+    height: 600px;
+    position: relative;
+    width: 500px;
+    overflow: auto;
+    display: flex;
+    flex-direction: column;
+    background-color: #fff;
+    border-radius: 2px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, .54);
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    padding: 24px;
+    display: block;
+}
+
+#addForm .form-title,
+#updateForm .form-title {
+    align-items: center;
+    display: flex;
+    font-size: 20px;
+    font-family: var(--menu-font);
+}
+
+form.address-picker {
+    max-width: 500px;
+    margin: 30px auto;
+    padding: 20px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    font-family: Arial, sans-serif;
+    background-color: #fff;
+}
+
+form.address-picker label {
+    display: block;
+    margin: 12px 0 6px;
+    font-weight: bold;
+}
+
+/* Input fields */
+form.address-picker input[type="text"] {
+    width: 100%;
+    padding: 8px 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 15px;
+    box-sizing: border-box;
+    margin-bottom: 8px;
+}
+
+/* Custom select wrapper */
+.custom-select-wrapper {
+    position: relative;
+    margin-bottom: 10px;
+    cursor: pointer;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    background: #f9f9f9;
+    user-select: none;
+}
+
+.custom-select-wrapper.disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+.custom-select-wrapper .selected {
+    padding: 10px 12px;
+    font-size: 15px;
+    color: #333;
+}
+
+/* Dropdown list */
+.custom-select-wrapper .select-list {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    max-height: 250px;
+    overflow-y: auto;
+    background: white;
+    border: 1px solid #ccc;
+    border-top: none;
+    z-index: 999;
+    display: none;
+    width: 100%;
+    text-align: left;
+}
+
+.custom-select-wrapper .select-list.show {
+    display: block;
+}
+
+/* Dropdown items */
+.custom-select-wrapper .select-list li {
+    padding: 10px 12px;
+    font-size: 14px;
+    border-bottom: 1px solid #eee;
+    text-align: left;
+    transition: background 0.2s ease;
+    cursor: pointer;
+}
+
+.custom-select-wrapper .select-list li:hover {
+    background: #f0f0f0;
+}
+
+/* Submit button */
+form.address-picker button[type="submit"] {
+    margin-top: 10px;
+    background-color: #f05123;
+    color: white;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 6px;
+    font-size: 15px;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+form.address-picker button[type="submit"]:hover {
+    background-color: #d9431c;
+}
+
+/* Error message */
+#errorMsg {
+    margin-top: 5px;
+    color: var(--accent-color);
+    font-size: 14px;
+}
+
+/* Responsive (optional) */
+@media (max-width: 500px) {
+    .custom-select-wrapper .selected,
+    .custom-select-wrapper .select-list li {
+        font-size: 14px;
+    }
+}
+
+
+#addressForm .checkbox-wrapper,
+#updateForm .checkbox-wrapper {
+    display: flex;
+    align-items: center;
+}
+
+#addressForm .checkbox-wrapper .checkbox-box,
+#updateForm .checkbox-wrapper .checkbox-box {
+    border: 1px solid rgba(0, 0, 0, .14);
+    border-radius: 2px;
+    box-shadow: inset 0 2px 0 0 rgba(0, 0, 0, .02);
+    flex-shrink: 0;
+    height: 20px;
+    margin-right: 8px;
+    position: relative;
+    text-align: center;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    user-select: none;
+    width: 20px;
+}
+
+
+#addressForm .checkbox-box:hover,
+#updateForm .checkbox-box:hover {
+    box-shadow: inset 0 2px 1px 0 rgba(0, 0, 0, .09);
+}
+
+#addressForm .checkbox-box.selected,
+#updateForm .checkbox-box.selected {
+    border: unset;
+    border-radius: 2px;
+}
+
+#addressForm .checkbox-box .marked,
+#updateForm .checkbox-box .marked {
+    opacity: 0;
+    visibility: hidden;
+}
+
+
+#addressForm .checkbox-box.selected .marked,
+#updateForm .checkbox-box.selected .marked {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 2px;
+    font-size: 14px;
+    background-color: var(--accent-color);
+    color: var(--white);
+    opacity: 1;
+    visibility: visible;
+}
+
+#addressForm .action-btn,
+#updateForm .action-btn {
+    background-color: #fff;
+    bottom: 0;
+    height: 64px;
+    left: 0;
+    padding: 0 24px;
+    position: absolute;
+    right: 0;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+#addressForm .action-btn #getBackBtn,
+#updateForm .action-btn #getBackBtn {
+    border-radius: unset;
+    border: 1px solid rgba(0, 0, 0, .09);
+    background-color: var(--white);
+    color: var(--default-color);
+}
+
+#addressForm .action-btn #submitBtn,
+#updateForm .action-btn #submitBtn {
+    border-radius: unset;
+}
+
+/* Styling for error message */
+#addressForm .errorMessage,
+#updateForm .errorMessage {
+    font-size: 14px;
+    color: var(--accent-color);
+    font-style: italic;
+}
+
+#addressForm #emptyField,
+#updateForm #emptyField {
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+#phoneError {
+    margin-top: -10px;
+    margin-bottom: 10px;
+}
+
+#updateAddressForm .checkbox-wrapper.isDefault {
+    position: relative;
+}
+
+#updateAddressForm .checkbox-wrapper.isDefault::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-color: color-mix(in srgb, var(--white), transparent 20%);
+    cursor: no-drop;
+    z-index: 5;
+}
+
+#updateAddressForm .checkbox-wrapper .set-default-message {
+    position: absolute;
+    z-index: 6;
+    font-size: 14px;
+    line-height: 1.2;
+    max-width: 60%;
+    background-color: #FFF;
+    border: 1px solid lightgray;
+    padding: 20px;
+    top: -390%;
+    transition: all 0.3s;
+    opacity: 0;
+    visibility: hidden;
+    text-align: center;
+}
+
+#updateAddressForm .checkbox-wrapper.isDefault:hover .set-default-message {
+    opacity: 1;
+    visibility: visible;
+    top: -470%;
+}
+
+#ensureRemove,
+#BfoodAlertWrapper {
+    position: fixed;
+    z-index: 99999;
+    top: 0;
+    left: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100vh;
+    background-color: color-mix(in srgb, var(--default-color), transparent 50%);
+    opacity: 0;
+    visibility: hidden;
+}
+
+#ensureRemove.active,
+#BfoodAlertWrapper.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+body.no-scroll {
+    overflow: hidden;
+}
+
+#ensureRemove .ensure-content {
+    padding: 44px 40px 24px;
+    background: var(--white);
+}
+
+
+.ensure-content .ensure-message {
+    margin-bottom: 20px;
+}
+
+#ensureRemove .ensure-btn-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+#ensureRemove .ensure-btn-wrapper button[data-ensure="false"] {
+    background-color: var(--white);
+    color: var(--default-color);
+}
+
+/** Styling for changing customer's password */
+
+#changePasswordFormWrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+}
+
+#changePasswordFormWrapper .form-inner-wrapper {
+    background-color: #fff;
+    border-radius: 4px;
+    box-shadow: 0 3px 10px 0 rgba(0, 0, 0, .14);
+    box-sizing: border-box;
+    overflow: hidden;
+    width: 500px;
+}
+
+#changePasswordFormWrapper .form-inner-wrapper .form-title {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 80px;
+}
+
+.form-inner-wrapper .form-title h1 {
+    flex: 1;
+    font-family: var(--menu-font);
+    font-size: 20px;
+    color: var(--default-color);
+    text-align: center;
+}
+
+
+#changePasswordFormWrapper .form-inner-wrapper #verifyPasswordForm {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 0 80px 64px;
+}
+
+.form-inner-wrapper #verifyPasswordForm input,
+.form-inner-wrapper #verifyPasswordForm button {
+    width: 100%;
+}
+
+#verifyPasswordForm .form-group {
+    margin-bottom: 20px;
+    width: 100%;
+}
+
+.form-inner-wrapper #verifyPasswordForm input[name="CustomerPassword"] {
+    border: 1px solid rgba(0, 0, 0, .14);
+    border-radius: 2px;
+    box-shadow: inset 0 2px 0 rgba(0, 0, 0, .02);
+    box-sizing: border-box;
+    height: 2.5rem;
+    overflow: hidden;
+    width: 100%;
+    padding: 12px;
+}
+
+.password-wrapper {
+    position: relative;
+}
+
+.password-wrapper .eye-icon-wrapper {
+    position: absolute;
+    top: 50%;
+    right: 32px;
+    transform: translateY(-50%);
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s;
+}
+
+#verifyPasswordForm .passwordInput:valid ~ .eye-icon-wrapper {
+    opacity: 1;
+    visibility: visible;
+}
+
+.form-inner-wrapper #verifyPasswordForm .error-wrapper {
+    margin-bottom: 1.5625rem;
+    background-color: #fff9fa;
+    border: 1px solid rgba(255, 66, 79, .2);
+    width: 100%;
+    border-radius: 2px;
+    box-sizing: border-box;
+    justify-content: flex-start;
+    padding: .75rem .9375rem;
+/*    display: flex;*/
+    align-items: center;
+/*    gap: 8px;*/
+    display: none;
+}
+
+.form-inner-wrapper #verifyPasswordForm .error-wrapper.show {
+    display: flex;
+}
+
+#verifyPasswordForm .error-wrapper i {
+    margin-right: 8px;
+    color: var(--accent-color);
+}
+
+#verifyPasswordForm .error-wrapper .error-message {
+    font-size: 14px;
+    text-align: center;
+    flex: 1;
+}
+
+/* Styling for customer's booking */
+
+#customerBookingWrapper,
+#customerReservationWrapper {
+    background-color: #F5F5F5;
+    width: 100%;
+    height: 100%;
+}
+
+#customerBookingWrapper .booking-filter,
+#customerReservationWrapper .reservation-filter {
+    background: #fff;
+    border-top-left-radius: 2px;
+    border-top-right-radius: 2px;
+    display: flex;
+    margin-bottom: 12px;
+    overflow: hidden;
+    position: -webkit-sticky;
+    position: sticky;
+    top: 0;
+    width: 100%;
+    z-index: 10;
+}
+
+#customerBookingWrapper .booking-filter a,
+#customerReservationWrapper .reservation-filter a {
+    align-items: center;
+    background: #fff;
+    border-bottom: 2px solid rgba(0, 0, 0, .09);
+    color: rgba(0, 0, 0, .8);
+    cursor: pointer;
+    display: flex;
+    flex: 1;
+    font-size: 16px;
+    justify-content: center;
+    line-height: 19px;
+    overflow: hidden;
+    padding: 16px 0;
+    text-align: center;
+    transition: color .2s;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    user-select: none;
+}
+
+#customerBookingWrapper .booking-filter a:hover,
+#customerReservationWrapper .reservation-filter a:hover {
+    color: var(--accent-color);
+}
+
+#customerBookingWrapper .booking-filter a.active,
+#customerReservationWrapper .reservation-filter a.active {
+    border-color: var(--accent-color);
+    color: var(--accent-color);
+}
+
+/* Styling for booking item of Customer Booking Page */
+
+.booking-item,
+.reservation-item {
+    border-radius: .125rem;
+    box-shadow: 0 1px 1px 0 rgba(0, 0, 0, .05);
+    margin: 12px 0;
+    background: var(--white);
+}
+
+.booking-item .main-booking-content,
+.reservation-item .main-reservation-content {
+    padding: 24px 24px 12px 24px;
+}
+
+.main-booking-content .brief-booking,
+.main-reservation-content .brief-resevation {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding: 0 0 12px;
+}
+
+
+.main-booking-content .brief-booking .booking-status,
+.main-reservation-content .brief-resevation .booking-status {
+    align-items: center;
+    border-right: 1px solid rgba(0, 0, 0, .12);
+    display: flex;
+    margin: 0 10px 0 0;
+    padding: 0 5px 0 0;
+    text-align: right;
+    color: #00bfa5;
+}
+
+.brief-booking .booking-status i,
+.brief-resevation .booking-status i{
+    color: #00bfa5;
+    font-size: 1rem;
+    margin: 0 4px 1px 0;
+    vertical-align: middle;
+    stroke: #26aa99;
+}
+
+.main-booking-content .brief-booking .complete-tag, {
+    color: var(--accent-color);
+    line-height: 24px;
+    text-align: right;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.horizontal-line {
+    border-bottom: 1px solid rgba(0, 0, 0, .09);
+}
+
+.main-booking-content .main-booking,
+.main-reservation-content .main-booking {
+    display: flex;
+    gap: 10px;
+    padding: 12px 0 0;
+    align-items: center;
+}
+
+.main-booking-content .main-booking img,
+.main-reservation-content .main-booking img {
+    border-radius: 50%;
+    width: 100px;
+    height: 100px;
+    box-shadow: 0px 0 18px rgba(0, 0, 0, 0.1);
+}
+
+.main-booking-content .main-booking .products,
+.main-reservation-content .main-booking .just-a-message {
+    max-width: 60%;
+    width: 100%;
+}
+
+.main-booking .just-a-message .a-name {
+    font-family: var(--menu-font);
+}
+
+.horizontal-section {
+    border-bottom: 1px dotted rgba(0, 0, 0, .09);
+    height: 0;
+    position: relative;
+    width: 100%;
+}
+
+.horizontal-section .left {
+    left: 0;
+    transform: translate(-50%, -50%);
+    background: #f5f5f5;
+    border-radius: 50%;
+    box-sizing: border-box;
+    height: .4375rem;
+    position: absolute;
+    top: 0;
+    width: .4375rem;
+    z-index: 1;
+}
+
+.horizontal-section .right {
+    right: 0;
+    transform: translate(50%, -50%);
+    background: #f5f5f5;
+    border-radius: 50%;
+    box-sizing: border-box;
+    height: .4375rem;
+    position: absolute;
+    top: 0;
+    width: .4375rem;
+    z-index: 1;
+}
+
+.total-price {
+    background: #fffefb;
+    padding: 24px 24px 12px;
+}
+
+.total-price .price-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+}
+
+.total-price .price-wrapper .title {
+    color: rgba(0, 0, 0, .8);
+    font-size: 14px;
+    line-height: 20px;
+    margin: 0 10px 0 0;
+}
+
+.total-price .price-wrapper .price {
+    color: var(--accent-color);
+    font-size: 20px;
+    font-family: var(--menu-font);
+    display: flex;
+    align-items: center;
+}
+
+.total-price .price-wrapper .price span {
+    font-size: 14px;
+}
+
+.product-detail,
+.reservation-detail {
+    background: #fffefb;
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: flex-end;
+    padding: 12px 24px 24px;
+}
+
+.product-detail .btn-wrapper,
+.reservation-detail .btn-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.product-detail .btn-wrapper .detail-btn,
+.reservation-detail .btn-wrapper .detail-btn {
+    border: 1px solid rgba(0, 0, 0, .09);
+    background: var(--white);
+    color:  #555;
+}
+
+/* Styling for detail booking */
+
+#detailBookingWrapper {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    background-color: color-mix(in srgb, var(--default-color), transparent 20%);
+}
+
+#detailBookingWrapper .closeDetail {
+    position: absolute;
+    top: 5%;
+    right: 1%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 2px;
+    border: 1px solid var(--white);
+    padding: 12px;
+    background-color: unset;
+    transition: all 0.3s;
+}
+
+#detailBookingContent {
+    position: relative;
+}
+
+#detailBookingWrapper .closeDetail i {
+    font-size: 20px;
+    color: var(--white);
+}
+
+#detailBookingWrapper .closeDetail:hover {
+    transform: scale(1.06);
+}
+
+#detailBookingWrapper #detailBookingContent {
+    padding: 20px 30px;
+    background-color: var(--white);
+}
+
+#detailBookingContent h2 {
+    margin-bottom: 10px;
+    font-family: var(--menu-font);
+    font-size: 20px;
+    text-align: left;
+}
+
+.date-time-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.date-time-wrapper i,
+.payment-method i,
+.is-shipping i {
+    color: #00bfa5;
+}
+
+.date-time-wrapper .booking-date,
+.date-time-wrapper .delivery-date {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.date-time-wrapper .booking-date label,
+.date-time-wrapper .delivery-date label,
+.payment-method label,
+.is-shipping label {
+     color: #00bfa5;
+}
+
+.payment-method,
+.is-shipping {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.delivery-infor div {
+    display: flex;
+    align-items: flex-start;
+    gap: 5px;
+    margin: 2px 0;
+}
+
+.delivery-infor div p {
+    max-width: 60%;
+    text-align: left;
+}
+
+.delivery-infor label,
+.delivery-infor i {
+    color: #00bfa5;
+}
+
+#detailBookingContent {
+    border-radius: 5px;
+    height: 720px;
+    width: 840px;
+    overflow-y: scroll;
+    scrollbar-width: thin;
+}
+
+#detailBookingContent .product-item img {
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+}
+
+#detailBookingContent .product-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 20px 0;
+}
+
+.product-item .product-name-wrapper .name-price {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.product-item .product-name-wrapper .name-price .name {
+    font-family: var(--menu-font);
+}
+
+.product-item .product-name-wrapper .name-price .price {
+    font-family: var(--menu-font);
+    color: var(--accent-color);
+}
+
+
+.delivery-infor label {
+    width: 130px;
+}
+
+/* Styling for loading state of booking page */
+
+
+.loading-booking,
+.empty-list-wrapper {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    background-color: var(--white);
+}
+
+.loading-booking .dot-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.loading-booking .dot-wrapper .dot {
+    border-radius: 50%;
+    width: 8px;
+    height: 8px;
+    background-color: var(--accent-color);
+    animation: upAndDown 1.0s ease-in-out infinite;
+}
+
+.loading-booking .dot-wrapper .dot:nth-child(1) {
+    animation-delay: 0.1s;
+}
+
+.loading-booking .dot-wrapper .dot:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.loading-booking .dot-wrapper .dot:nth-child(3) {
+    animation-delay: 0.3s;
+}
+
+@keyframes upAndDown {
+    0%, 44% {
+        transform: translateY(0);
+    }
+
+    22% {
+        opacity: 0.4;
+        transform: translateY(-4px);
+    }
+
+    44% {
+        opacity: 0.2;
+    }
+}
+
+.empty-list-wrapper .empty-list-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.empty-list-content .empty-list-img {
+    background-image: url(./images/emptyBooking.png);
+    background-position: 50%;
+    background-repeat: no-repeat;
+    background-size: contain;
+    height: 100px;
+    width: 100px;
+}
+
+.buy-again-warning {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.buy-again-warning i {
+    cursor: pointer;
+    color: var(--accent-color);
+}
+
+#buyAgainMessage {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: color-mix(in srgb, var(--default-color), transparent 20%);
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s;
+}
+
+#buyAgainMessage.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+#buyAgainMessage .message-wrapper {
+    padding: 20px 30px;
+    max-width: 680px;
+    width: 100%;
+    background-color: var(--white);
+}
+
+#buyAgainMessage .message-wrapper .btn-wrapper {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 20px;
+}
+
+
+/* Styling for customer's reservation */
+
+
+#reservationDetailWrapper {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-color: color-mix(in srgb, var(--default-color), transparent 20%);
+}
+
+
+#reservationDetailWrapper .close-detail-btn {
+     position: absolute;
+    top: 5%;
+    right: 1%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 2px;
+    border: 1px solid var(--white);
+    padding: 12px;
+    background-color: unset;
+    transition: all 0.3s;
+}
+
+#reservationDetailWrapper .close-detail-btn:hover {
+    transform: scale(1.06);
+}
+
+#reservationDetailWrapper .close-detail-btn i {
+    font-size: 20px;
+    color: var(--white);
+}
+
+#reservationDetailWrapper #detailContentWrapper {
+    position: relative;
+    background: url(./images/bookingTable/backgroundform.png) repeat-y center center / 100% auto;
+    padding: 1rem 3rem;
+    margin: 3rem 0;
+    max-width: 630px;
+    width: 100%;
+    height: 600px;
+}
+
+#reservationDetailWrapper #detailContentWrapper .inner-content {
+    padding: 10px 0;
+    width: 100%;
+    height: 100%;
+    position: relative;
+    overflow-y: scroll;
+    scrollbar-width: none;
+}
+
+#reservationDetailWrapper #detailContentWrapper::before {
+    position: absolute;
+    content: "";
+    width: 100%;
+    height: 50px;
+    left: 0;
+    bottom: 99%;
+    background: url(./images/bookingTable/formDecoration.png) no-repeat bottom center / 100% auto;
+}
+
+#reservationDetailWrapper #detailContentWrapper::after {
+    position: absolute;
+    content: "";
+    width: 100%;
+    height: 50px;
+    left: 0;
+    top: 99%;
+    background: url(./images/bookingTable/formDecoration1.png) no-repeat top center / 100% auto;
+}
+
+
+#reservationDetailWrapper #detailContentWrapper h2 {
+    font-family: var(--menu-font);
+    font-size: 36px;
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+#reservationDetailWrapper #detailContentWrapper .col-md-6 {
+    margin-bottom: 8px;
+}
+
+#reservationDetailWrapper #detailContentWrapper label {
+    color: #666666;
+    display: inline-block;
+    margin-bottom: .5rem;
+    font-size: 12px;
+}
+
+#reservationDetailWrapper #detailContentWrapper p {
+    padding: 6px 12px;
+    background: transparent;
+    border-radius: 0;
+    border: 0;
+    border-bottom: 1px solid #dddddd;
+    padding-left: 0;
+}
+
+#reservationDetailWrapper #detailContentWrapper .menu-title {
+    padding-top: 10px;
+    margin-bottom: 20px;
+}
+
+#reservationDetailWrapper #detailContentWrapper .menu-wrapper {
+    margin-top: 20px;
+    border-radius: 2px;
+    padding: 0 4px;
+    background-color: #f5e1c5;
+    padding-bottom: 32px;
+}
+
+#detailContentWrapper .menu-wrapper h3 {
+    font-family: var(--menu-font);
+    margin: 10px 0;
+    font-size: 20px;
+    text-align: center;
+}
+
+.menu-item {
+    display: flex;
+    align-items: center;
+    margin: 20px 0;
+    gap: 10px;
+}
+
+.menu-item hr {
+    margin: 2px 0;
+}
+
+.menu-item .name-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.menu-item .name-wrapper .name-and-price {
+    width: 100%;
+}
+
+.menu-item img {
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+}
+
+.menu-item .name {
+    font-family: var(--menu-font);
+}
+
+.menu-item .price {
+    font-family: var(--menu-font);
+}
+
+.menu-item .type-end-category {
+    font-family: var(--menu-font);
+    color: #555;
+}
+
+.table-code  {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 10px;
+    gap: 5px;
+}
+
+.table-code span {
+    font-size: 16px;
+    color: #555;
+}
+
+.detail-await {
+    padding: 20px 30px;
+    background-color: var(--white);
+    height: fit-content;
+}

@@ -1,0 +1,92 @@
+﻿@model myProject.Models.Drink
+@{
+    ViewBag.Title = "Delete Drink";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+<style>
+    .main-section {
+        flex: 1;
+    }
+
+    img {
+        width: 260px;
+        height: 260px;
+        object-fit: cover;
+    }
+</style>
+<section class="main-section">
+    <div class="container-fluid">
+        <h3>Are you sure you want to delete this?</h3>
+        <div>
+            <h4>Food</h4>
+            <hr />
+            <dl class="dl-horizontal">
+                <dt>
+                    @Html.DisplayNameFor(model => model.DrinkCover)
+                </dt>
+
+                <dd>
+                    <img src="@Html.DisplayFor(model => model.DrinkCover)" alt="" />
+                </dd>
+
+                <dt>
+                    @Html.DisplayNameFor(model => model.DrinkName)
+                </dt>
+
+                <dd>
+                    @Html.DisplayFor(model => model.DrinkName)
+                </dd>
+
+                @if (!string.IsNullOrEmpty(Model.Ingredients))
+                {
+                    <dt>
+                        @Html.DisplayNameFor(model => model.Ingredients)
+                    </dt>
+
+                    <dd>
+                        @Html.DisplayFor(model => model.Ingredients)
+                    </dd>
+                }
+
+                <dt>
+                    @Html.DisplayNameFor(model => model.Price)
+                </dt>
+
+                <dd>
+                    @Html.DisplayFor(model => model.Price)
+                </dd>
+
+                <dt>
+                    @Html.DisplayNameFor(model => model.DrinkType)
+                </dt>
+
+                <dd>
+                    @Html.DisplayFor(model => model.DrinkType)
+                </dd>
+
+                <dt>
+                    @Html.DisplayNameFor(model => model.Category)
+                </dt>
+
+                <dd>
+                    @Html.DisplayFor(model => model.Category)
+                </dd>
+
+            </dl>
+
+            @using (Html.BeginForm("DeleteDrink", "MenuManagement", FormMethod.Post))
+            {
+                @Html.AntiForgeryToken()
+                @Html.HiddenFor(model => model.DrinkID)
+
+                <div class="form-actions no-color">
+                    <button type="submit" class="btn btn-danger" id="confirmDeleteBtn">Delete</button>
+                    |
+                    @Html.ActionLink("Back to List", "MenuDrinks")
+                </div>
+            }
+        </div>
+    </div>
+</section>
+

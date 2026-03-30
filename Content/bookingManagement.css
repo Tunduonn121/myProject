@@ -1,0 +1,62 @@
+﻿.card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.menu-item-img {
+    border-radius: 50%;
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+}
+
+/*#bookingDetailModal {
+    position: fixed;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    height: 680px;
+}*/
+
+.modal-dialog-centered {
+    display: flex;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.modal-content {
+    max-height: 90vh;
+    overflow-y: auto;
+    border-radius: 1rem;
+}
+
+#bookingDetailContent {
+    min-height: 400px;
+    max-height: 70vh;
+    overflow-y: auto;
+}
+
+.card-img-top {
+    width: 345px;
+    height: 345px;
+    object-fit: cover;
+}
+
+.card-body {
+    display: flex;
+    flex-direction: column;
+}
+
+.card-body .card-text {
+    flex: 1;
+}
+
+.modal-open .modal {
+    overflow-y: hidden;
+}
+
+#chooseTableModal .modal-body {
+    max-height: 70vh; 
+    overflow-y: auto;
+}

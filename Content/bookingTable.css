@@ -1,0 +1,176 @@
+﻿.banner {
+    display: none;
+}
+
+header {
+    box-shadow: 0px 0 18px rgba(0, 0, 0, 0.1)
+}
+
+.circle-wrapper a:last-child {
+    color: var(--accent-color);
+} 
+
+#bookingTableSection {
+    position: relative;
+    background: #1c1c20;
+}
+
+#bookingTableSection::before {
+    position: absolute;
+    content: "";
+    width: 60%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    background: #1c1c20 url(./images/bookingTable/bookingTable.jpg) no-repeat center center / cover;
+}
+
+
+#bookingTableForm {
+    position: relative;
+    background: url(./images/bookingTable/backgroundform.png) repeat-y center center / 100% auto;
+    padding: 1rem 3rem;
+    margin: 3rem 0;
+}
+
+#bookingTableForm::before {
+    position: absolute;
+    content: "";
+    width: 100%;
+    height: 50px;
+    left: 0;
+    bottom: 99%;
+    background: url(./images/bookingTable/formDecoration.png) no-repeat bottom center / 100% auto;
+}
+
+#bookingTableForm::after {
+    position: absolute;
+    content: "";
+    width: 100%;
+    height: 50px;
+    left: 0;
+    top: 99%;
+    background: url(./images/bookingTable/formDecoration1.png) no-repeat top center / 100% auto;
+}
+
+#bookingTableForm h3 {
+    margin-bottom: 3rem;
+    text-align: center;
+    font-family: var(--menu-font);
+    font-size: 36px;
+}
+
+#bookingTableForm .warning-message {
+    margin-bottom: 1rem;
+    font-size: 13px;
+    color: var(--accent-color);
+}
+
+#bookingTableForm label {
+    display: inline-block;
+    margin-bottom: .5rem;
+    font-size: 13px;
+    color: #666666;
+}
+
+#bookingTableForm .form-control {
+    background: transparent;
+    border-radius: 0;
+    border: 0;
+    border-bottom: 1px solid #dddddd;
+    padding-left: 0;
+}
+
+.form-control:focus {
+    box-shadow: none;
+    outline: none;
+}
+
+textarea.form-control {
+    height: auto;
+    resize: none;
+    scrollbar-width: thin;
+}
+
+
+#bookingTableForm input[type="submit"] {
+    padding: 6px 12px;
+    min-width: 150px;
+    font-size: 13px;
+}
+
+/* Styling for Time Slot */
+.ts-control {
+    visibility: hidden;
+    height: 0;
+    padding: 0;
+    border: none;
+}
+
+.IdOf,
+.valueOf {
+    border: 1px solid #000;
+    padding: 20px;
+    margin-top: 10px;
+}
+
+.ts-wrapper {
+    width: 100px !important;
+    transform: translateY(-11px);
+    box-shadow: 0px 0 18px rgba(0, 0, 0, 0.1);
+}
+
+.ts-dropdown {
+    max-height: 160px;
+/*    overflow-y: auto;*/
+    text-align: center;
+}
+
+.ts-control {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.ts-dropdown .ts-dropdown-content .option {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.ts-dropdown .ts-dropdown-content .option:hover {
+    background-color: #f0f0f0;
+    cursor: pointer;
+}
+
+.ts-dropdown-content {
+    position: relative;
+    z-index: 1;
+    background: var(--white);
+}
+
+.ts-dropdown .ts-dropdown-content .option {
+    font-family: var(--menu-font);
+}
+
+.ts-dropdown .ts-dropdown-content .option.active {
+    background: var(--accent-color);
+}
+
+.ts-dropdown .ts-dropdown-content .option:hover {
+    color: var(--default-color);
+}
+
+/** Styling for error message */
+
+#bookingTableForm .error-message {
+    margin-bottom: 8px;
+    font-size: 14px;
+    color: red;
+}
+
+#bookingTableForm #fulfillError {
+    margin-bottom: 10px;
+    text-align: center;
+}

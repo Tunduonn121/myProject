@@ -1,0 +1,80 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <link href="https://fonts.googleapis.com/css2?family=Poetsen+One&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f9f9f9;
+            padding: 20px;
+            color: #333;
+        }
+
+        .container {
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            max-width: 600px;
+            margin: auto;
+        }
+
+        h2 {
+            font-family: 'Poetsen One', sans-serif;
+            color: #c0392b;
+            text-align: center;
+        }
+
+        .info p {
+            margin: 8px 0;
+            line-height: 1.6;
+        }
+
+        .highlight {
+            color: #2c3e50;
+            font-weight: bold;
+            font-family: 'Poetsen One', sans-serif;
+        }
+
+        .footer {
+            margin-top: 30px;
+            font-size: 13px;
+            color: #888;
+            text-align: center;
+        }
+
+        .note {
+            font-style: italic;
+            color: #c0392b;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Thank you for your reservation, <span class="highlight">{{GuestName}}</span>!</h2>
+
+        <p>We are happy to receive your table booking request at <span class="highlight">Bfood Restaurant</span>. Below are your booking details:</p>
+
+        <div class="info">
+            <p><strong>Guest Name:</strong> {{GuestName}}</p>
+            <p><strong>Email:</strong> {{GuestEmail}}</p>
+            <p><strong>Phone Number:</strong> {{GuestPhone}}</p>
+            <p><strong>Number of Guests:</strong> {{GuestCount}}</p>
+            <p><strong>Booking Date:</strong> {{BookingDate}}</p>
+            <p><strong>Time Slot:</strong> {{TimeSlotLabel}}</p>
+            <p><strong>Note:</strong> {{Note}}</p>
+            <p><strong>Booking Submitted At:</strong> {{CreatedAt}}</p>
+        </div>
+
+        <p class="highlight">🎉 We look forward to welcoming you at Bfood!</p>
+
+        <p class="note">*PLEASE NOTE: We will contact you within 24 hours after your booking to confirm your table reservation.*</p>
+
+        <div class="footer">
+            &copy; {{Year}} Bfood Restaurant. All rights reserved.
+        </div>
+    </div>
+</body>
+</html>

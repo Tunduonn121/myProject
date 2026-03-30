@@ -1,0 +1,218 @@
+﻿@model IEnumerable<myProject.Models.Food>
+@{
+    ViewBag.Title = "Menu Foods";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+<link href="~/Content/vendor/datatables/dataTables.bootstrap4.min.css" rel="stylesheet">
+<style>
+    img {
+        height: 204px;
+        object-fit: cover;
+        aspect-ratio: 1;
+    }
+
+    .action-btn-wrapper {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+    }
+
+        .action-btn-wrapper a {
+            width: 80%;
+            text-align: center;
+        }
+
+    .card-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+</style>
+<section class="main-section">
+    <div class="container-fluid">
+
+        <!-- Page Heading -->
+        <h1 class="h3 mb-2 text-gray-800">User Tables</h1>
+
+        <!-- DataTales Example -->
+        <div class="card shadow mb-4">
+            <div class="card-header py-3">
+                <h6 class="m-0 font-weight-bold text-primary">DataTables Of User</h6>
+                <div>
+                    <a class="btn btn-primary" href="@Url.Action("AddFood", "MenuManagement")"><span><i class="fa-solid fa-plus"></i></span> Add New</a>
+                    <a class="btn btn-primary" href="@Url.Action("MenuFoods", "MenuManagement")">
+                        <span><i class="fa-solid fa-arrows-rotate"></i></span>
+                        <span>Refresh</span>
+                    </a>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <div id="dataTable_wrapper" class="dataTables_wrapper dt-bootstrap4">
+                        @*<div class="row"><div class="col-sm-12 col-md-6"><div class="dataTables_length" id="dataTable_length"><label>Show <select name="dataTable_length" aria-controls="dataTable" class="custom-select custom-select-sm form-control form-control-sm"><option value="10">10</option><option value="25">25</option><option value="50">50</option><option value="100">100</option></select> entries</label></div></div><div class="col-sm-12 col-md-6"><div id="dataTable_filter" class="dataTables_filter"><label>Search:<input type="search" class="form-control form-control-sm" placeholder="" aria-controls="dataTable"></label></div></div></div><div class="row">*@
+                        <div class="col-sm-12">
+                            <table class="table table-bordered dataTable" id="dataTable" width="100%" cellspacing="0" role="grid" aria-describedby="dataTable_info" style="width: 100%;">
+                                <thead>
+                                    <tr role="row">
+                                        <th class="sorting sorting_asc" tabindex="0" aria-controls="dataTable" rowspan="1" colspan="1" aria-sort="ascending" aria-label="Name: activate to sort column descending" style="width: 10px;">
+                                            FID
+                                        </th>
+                                        <th class="sorting" tabindex="0" aria-controls="dataTable" rowspan="1" colspan="1" aria-sort="ascending" aria-label="Name: activate to sort column descending" style="width: 271px;">
+                                            Image
+                                        </th>
+                                        <th class="sorting" tabindex="0" aria-controls="dataTable" rowspan="1" colspan="1" aria-label="Position: activate to sort column ascending" style="width: 199px;">
+                                            Name
+                                        </th>
+                                        <th class="sorting" tabindex="0" aria-controls="dataTable" rowspan="1" colspan="1" aria-label="Office: activate to sort column ascending" style="width: 199px;">
+                                            Ingredients
+                                        </th>
+                                        <th class="sorting" tabindex="0" aria-controls="dataTable" rowspan="1" colspan="1" aria-label="Age: activate to sort column ascending" style="width: 402px;">
+                                            Price
+                                        </th>
+                                        <th class="sorting" tabindex="0" aria-controls="dataTable" rowspan="1" colspan="1" aria-label="Start date: activate to sort column ascending" style="width: 189px;">
+                                            Type
+                                        </th>
+                                        <th class="sorting" tabindex="0" aria-controls="dataTable" rowspan="1" colspan="1" aria-label="Salary: activate to sort column ascending" style="width: 171px;">
+                                            Category
+                                        </th>
+                                        <th class="sorting" tabindex="0" aria-controls="dataTable" rowspan="1" colspan="1" aria-label="Salary: activate to sort column ascending" style="width: 171px;">
+                                            Status
+                                        </th>
+                                        <th class="sorting" tabindex="0" aria-controls="dataTable" rowspan="1" colspan="1" aria-label="Salary: activate to sort column ascending" style="width: 171px;">
+                                            Action
+                                        </th>
+                                    </tr>
+                                </thead>
+                                <tfoot>
+                                    <tr role="row">
+                                        <th class="sorting sorting_asc" tabindex="0" aria-controls="dataTable" rowspan="1" colspan="1" aria-sort="ascending" aria-label="Name: activate to sort column descending" style="width: 10px;">
+                                            FID
+                                        </th>
+                                        <th class="sorting" tabindex="0" aria-controls="dataTable" rowspan="1" colspan="1" aria-sort="ascending" aria-label="Name: activate to sort column descending" style="width: 271px;">
+                                            Image
+                                        </th>
+                                        <th class="sorting" tabindex="0" aria-controls="dataTable" rowspan="1" colspan="1" aria-label="Position: activate to sort column ascending" style="width: 199px;">
+                                            Name
+                                        </th>
+                                        <th class="sorting" tabindex="0" aria-controls="dataTable" rowspan="1" colspan="1" aria-label="Office: activate to sort column ascending" style="width: 199px;">
+                                            Ingredients
+                                        </th>
+                                        <th class="sorting" tabindex="0" aria-controls="dataTable" rowspan="1" colspan="1" aria-label="Age: activate to sort column ascending" style="width: 402px;">
+                                            Price
+                                        </th>
+                                        <th class="sorting" tabindex="0" aria-controls="dataTable" rowspan="1" colspan="1" aria-label="Start date: activate to sort column ascending" style="width: 189px;">
+                                            Type
+                                        </th>
+                                        <th class="sorting" tabindex="0" aria-controls="dataTable" rowspan="1" colspan="1" aria-label="Salary: activate to sort column ascending" style="width: 171px;">
+                                            Category
+                                        </th>
+                                        <th class="sorting" tabindex="0" aria-controls="dataTable" rowspan="1" colspan="1" aria-label="Salary: activate to sort column ascending" style="width: 171px;">
+                                            Status
+                                        </th>
+                                        <th class="sorting" tabindex="0" aria-controls="dataTable" rowspan="1" colspan="1" aria-label="Salary: activate to sort column ascending" style="width: 171px;">
+                                            Action
+                                        </th>
+                                    </tr>
+                                </tfoot>
+                                <tbody>
+
+                                    @foreach (var item in Model)
+                                    {
+                                        <tr class="even">
+                                            <td class="sorting_1">
+                                                <span>@item.FoodID</span>
+                                            </td>
+                                            <td>
+                                                <img src="@Url.Content(item.FoodCover)" />
+                                            </td>
+                                            <td>
+                                                @item.FoodName
+                                            </td>
+                                            <td>@item.Ingredients</td>
+                                            <td><strong>@(item.Price?.ToString("N0") ?? "0")</strong> vnđ</td>
+                                            <td>@item.PeriodMeal</td>
+                                            <td>@item.Category</td>
+                                            <td>
+                                                @if (item.IsDisable == true)
+                                                {
+                                                    <span style="color: #dc3545;">Disabled</span>
+                                                }
+                                                else
+                                                {
+                                                    <span style="color: #28a745;">Selling</span>
+                                                }
+                                            </td>
+                                            <td>
+                                                <div class="action-btn-wrapper">
+                                                    <a class="btn btn-success" href="@Url.Action("EditFood", "MenuManagement", new {id = item.FoodID})">Edit</a>
+                                                    @if (item.IsDisable == true)
+                                                    {
+                                                        <a href="@Url.Action("EnableFood", "MenuManagement", new { id = item.FoodID })"
+                                                           class="btn btn-success btn-sm">
+                                                            Sell Again
+                                                        </a>
+                                                    }
+                                                    else
+                                                    {
+                                                        <a class="btn btn-danger" href="@Url.Action("DeleteFood", "MenuManagement", new { id = item.FoodID })">Delete</a>
+                                                    }
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@*<div id="ensureRemove">
+
+        <div class="ensure-content">
+            <p class="ensure-message">
+                Are you sure you want to remove this Address?
+            </p>
+
+            <div class="ensure-btn-wrapper">
+                <button data-ensure="false" class="btn btn-danger">Get Back</button>
+                <button data-ensure="true" class="btn red-btn">Yes</button>
+            </div>
+        </div>
+    </div>*@
+@section scripts {
+    <script src="~/Scripts/vendor/jquery/jquery.min.js"></script>
+    <script src="~/Scripts/vendor/datatables/jquery.dataTables.min.js"></script>
+    <script src="~/Scripts/vendor/datatables/dataTables.bootstrap4.min.js"></script>
+    <script src="~/Scripts/js/demo/datatables-demo.js"></script>
+    <script src="~/Scripts/userManagement.js"></script>
+
+    <script>
+        @if (TempData["Error"] != null)
+        {
+            <text>
+            Swal.fire({
+                icon: 'error',
+                title: 'Error',
+                text: '@TempData["Error"].ToString().Replace("'", "\\'")'
+            });
+            </text>
+        }
+        else if (TempData["Success"] != null)
+        {
+            <text>
+            Swal.fire({
+                icon: 'success',
+                title: 'Success',
+                text: '@TempData["Success"].ToString().Replace("'", "\\'")'
+            });
+            </text>
+        }
+    </script>
+}
+

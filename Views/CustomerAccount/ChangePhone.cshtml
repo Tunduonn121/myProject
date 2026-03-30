@@ -1,0 +1,66 @@
+﻿
+@{
+    ViewBag.Title = "Change Phone";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<link rel="stylesheet" href="~/Content/userSection.css" />
+<style>
+    .old-email-wrapper {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+    }
+
+    .old-email-wrapper .title {
+        font-size: 14px;
+        color: color-mix(in srgb, var(--default-color), transparent 20%);
+    }
+
+    .old-email-wrapper .old-email {
+        font-size: 15px;
+        font-family: var(--menu-font);
+    }
+</style>
+
+<section class="main-section">
+    <div class="container">
+
+        <div class="forgot-password-wrapper">
+            <div class="aside-form">
+                <h2>Change Your Phone number</h2>
+                <div class="preview">
+                    <div class="preview-image">
+                        <img src="~/Content/images/customers/imgAsideOfLoginPage.jpg" id="customerCoverDisplay" alt="" />
+                    </div>
+                    <p>Update your phone number below and stay connected with us.</p>
+                </div>
+            </div>
+
+            @using (Html.BeginForm("ChangePhone", "CustomerAccount", FormMethod.Post, new { enctype = "multipart/form-data", id = "changeEmailForm" }))
+            {
+                @Html.AntiForgeryToken();
+
+                <div class="old-email-wrapper">
+                    <p class="title">Your current phone number: </p>
+                    <p class="old-email">@Html.AttributeEncode(ViewBag.Customer?.Phone)</p>
+                </div>
+
+                <div class="form-group">
+                    <p class="error-message" id="phoneError"></p>
+                    <input type="text" name="Phone" placeholder="Enter Your New Phone Number" required maxlength="11" />
+                </div>
+
+                <div class="submit-btn-wrapper">
+                    <button type="submit" class="red-btn">Submit</button>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+@section Scripts {
+    <script src="~/Scripts/changePhone.js"></script>
+}
+
+
+

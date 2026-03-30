@@ -1,0 +1,174 @@
+﻿
+@{
+    ViewBag.Title = "Place Order";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    ViewBag.ControllerName = ViewContext.RouteData.Values["controller"].ToString();
+    ViewBag.ActionName = ViewContext.RouteData.Values["action"].ToString();
+}
+<link rel="stylesheet" href="~/Content/placeOrder.css" />
+
+<section class="main-section" id="placeOrderSection">
+    <div id="antiForgeryTokenContainer" style="display:none;">
+        @Html.AntiForgeryToken()
+    </div>
+    <div class="container">
+        <div id="deliveryInfor">
+            <div class="deco-top"></div>
+            <div class="infor-content">
+                <div class="infor-title">
+                    <div class="icon-wrapper">
+                        <i class="fa-solid fa-location-dot"></i>
+                    </div>
+                    <h2>Shipping Address</h2>
+                </div>
+
+                <div class="inner-content-wrapper">
+                    <div class="inner-content">
+                        <div id="customer-contact">
+                            <span class="cus-name"></span>
+                            <span class="cus-phone"></span>
+                        </div>
+
+                        <div id="cus-address"></div>
+
+                        <div class="default-infor">Default</div>
+
+                    </div>
+
+                    <div class="change-btn-wrapper">
+                        <button id="changeInforBtn">
+                            <span>Change</span>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <div id="placeOrderItemsWrapper">
+        </div>
+
+        <div id="orderSection">
+
+            <div class="payment-method">
+                <h2>Payment method</h2>
+                <button class="payment-method-btn active" data-method="PayLater">
+                    Pay Later
+                    <div class="tick-btn">
+                        <i class="fa-solid fa-check"></i>
+                    </div>
+                </button>
+                <button class="payment-method-btn" data-method="VNPay">
+                    VN Pay
+                    <div class="tick-btn">
+                        <i class="fa-solid fa-check"></i>
+                    </div>
+                </button>
+            </div>
+
+            <div id="totalToPay">
+                <div class="select-time">
+                    <div class="delivery-time">
+                        <h2><label for="deliveryTime">Select Delivery Time For Today</label></h2>
+                        <div class="time-input-wrapper">
+                            <input type="time" id="deliveryTime" placeholder="hh:mm" required />
+                            <span class="time-icon">
+                                <i class="fa-solid fa-clock"></i>
+                            </span>
+                            @*<button class="btn btn-outline-secondary" data-clear type="button">&times;</button>*@
+                        </div>
+                    </div>
+                </div>
+                <div class="total-row-wrapper">
+                    <div class="total-row">Total Payment: <span class="price"></span> VND</div>
+                </div>
+            </div>
+        </div>
+        <div id="placeOrderBtnWrapper">
+            <div class="policy-wrapper">
+                <p class="policy">
+                    Are you sure that you have read and understood <span id="policyAction">Bfood's booking policy?</span> 😊
+                </p>
+                <p class="greating">
+                    Order’s in — now just sit back, relax, and let the yummy magic come to you! 🚀🍔✨
+                </p>
+            </div>
+            <button class="red-btn">
+                Place Order
+            </button>
+        </div>
+
+
+    </div>
+
+
+
+</section>
+
+<div id="BfoodBookingPolicyWrapper">
+    <div id="bookingPolicy">
+        <h2>Bfood's Booking Policy</h2>
+        <div class="policy-content">
+            <ul>
+                <li>You are not allowed to select a date and time in the past.</li>
+                <li>
+                    Orders outside of 6:00 AM to 11:00 PM will not be accepted.
+                </li>
+                <li>
+                    If you choose <strong>VNPay</strong> as your payment method and do not complete the payment within
+                    <strong>15 minutes</strong>, your order will be automatically <strong>canceled</strong>.
+                </li>
+                <li>
+                    If your order includes food, the delivery time must be at least <strong>2 hours</strong> in advance
+                    (to ensure food quality and preparation time).
+                </li>
+                <li>
+                    Delivery time must be at least <strong>10–20 minutes</strong> for all types of drinks.
+                </li>
+                <li>
+                    In some unexpected situations (such as <strong>long distances</strong> or <strong>bad weather</strong>),
+                    the delivery time may change. We sincerely <strong>apologize</strong> and kindly ask for your understanding.
+                    <strong>We will notify you in advance if any changes occur.</strong>
+                </li>
+                <li>
+                    Please <strong>consider your delivery time carefully</strong> before placing an order
+                    to ensure the best experience.
+                    If your selected delivery time is not feasible, we will contact you to adjust the timing accordingly.
+                </li>
+                <li class="note">
+                    Please provide a valid and complete delivery address. If the address is invalid or unverifiable,
+                    your order may be cancelled.
+                </li>
+            </ul>
+            <p class="last-message">
+                Thank you for choosing Bfood! We wish you a delicious and joyful experience! 🍽️🥂
+            </p>
+        </div>
+        <div class="btn-wrapper">
+            <button class="red-btn">Close</button>
+        </div>
+    </div>
+</div>
+
+<div id="timeMessage">
+    <div class="message-wrapper">
+        <p>
+            It's now past our food delivery hours (06:00 AM – 11:00 PM).
+            Please consider placing your meal order tomorrow, or choose from our drink menu for immediate delivery.
+        </p>
+
+        <p class="policy-message">Please make sure to carefully read and fully understand the <span>BFood delivery policy</span> before proceeding.</p>
+
+        <div class="btn-wrapper">
+            <a href="@Url.Action("Menu", "Menu")" class="red-btn">Go to Menu</a>
+            <a href="@Url.Action("Cart", "Cart")" class="red-btn">Go to Cart</a>
+        </div>
+    </div>
+</div>
+
+@section Scripts{
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    <script src="~/Scripts/placeOrder.js"></script>
+}
+

@@ -1,0 +1,55 @@
+﻿
+@{
+    ViewBag.Title = "Guest Login";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    ViewBag.ControllerName = ViewContext.RouteData.Values["controller"].ToString();
+    ViewBag.ActionName = ViewContext.RouteData.Values["action"].ToString();
+}
+<link rel="stylesheet" href="~/Content/userSection.css" />
+
+<section class="main-section">
+
+    <div class="container">
+        <div class="form-wrapper">
+            <div class="aside-form">
+                <h2>Continue as Guest</h2>
+                <div class="preview">
+                    <div class="preview-image">
+                        <img src="~/Content/images/customers/imgAsideOfLoginPage.jpg" id="customerCoverDisplay" alt="" />
+                    </div>
+
+                    <p>Let’s get your order started, no login required!</p>
+                </div>
+            </div>
+
+            @using (Html.BeginForm("GuestLogin", "User", FormMethod.Post, new { enctype = "multipart/form-data", id = "guestLoginForm" }))
+            {
+                @Html.AntiForgeryToken();
+
+                <div class="form-group">
+                    <p class="error-message" id="phoneError"></p>
+                    <input type="tel" name="Phone" placeholder="Your Phone Number" required maxlength="11" /> <span>*</span>
+                </div>
+                
+                <div class="form-group">
+                    <p class="error-message" id="addressError" ></p>
+                    <input type="text" name="Address" placeholder="Your Address" required maxlength="100" /> <span>*</span>
+                </div>
+
+                <button type="submit" class="red-btn">Continue as Guest</button>
+
+                <div class="other-suggest">
+                    <p>Don’t have an account? <a href="@Url.Action("Register", "User")"> Register here</a></p>
+                    <p>Have already an account? <a href="@Url.Action("Login", "User")"> Login here</a></p>
+                </div>
+            }
+        </div>
+    </div>
+
+</section>
+
+@section Scripts {
+    <script src="~/Scripts/guest.js" ></script>
+}
+

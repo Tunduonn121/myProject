@@ -1,0 +1,115 @@
+﻿
+@{
+    ViewBag.Title = "Register";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+
+    ViewBag.ControllerName = ViewContext.RouteData.Values["controller"].ToString();
+    ViewBag.ActionName = ViewContext.RouteData.Values["action"].ToString();
+}
+
+<link rel="stylesheet" href="~/Content/userSection.css" />
+
+<section class="main-section register-section">
+
+    <div class="container">
+        <div class="form-wrapper">
+            <div class="aside-form" id="aside-form">
+                <div class="content">
+                    <h2>Register</h2>
+                    <h3>Join Our Foodie Family!</h3>
+                    <p>Sign up to explore delicious dishes, book your table,<br>and get exclusive offers.</p>
+                    <hr />
+                </div>
+                <div class="preview">
+                    <div class="customer-image-wrapper">
+                        <img src="~/Content/images/customers/unknownUserCover.jpg" id="customerCoverDisplay" alt="" />
+                        <div class="act">
+                            <ul>
+                                <li>
+                                    <a href="javascript:void(0)" class="act-item" data-act="choose">Choose Cover</a>
+                                </li>
+                                <li>
+                                    <hr />
+                                    <a href="javascript:void(0)" class="act-item" data-act="remove">Remove Cover</a>
+                                </li>
+                            </ul>
+                        </div>
+                        <p class="error-message" id="coverError"></p>
+                    </div>
+                    <p>Pick your best picture – we’d love to see you!</p>
+                </div>
+            </div>
+            @using (Html.BeginForm("Register", "User", FormMethod.Post, new { enctype = "multipart/form-data", id = "registerForm" }))
+            {
+                @Html.AntiForgeryToken();
+
+
+                <div class="form-group">
+                    <p class="error-message" id="nameError"></p>
+                    <input type="text" name="CustomerName" placeholder="User Name" maxlength="50" required /> <span>*</span>
+                </div>
+                <div class="form-group">
+                    <input type="date" name="DOB" placeholder="DD-MM-YYYY" />
+                </div>
+                <div class="form-group">
+                    <p class="error-message" id="addressError"></p>
+                    <input type="text" name="CustomerAddress" placeholder="Your Address" required maxlength="100" /> <span>*</span>
+                </div>
+                <div class="form-group">
+                    <p class="error-message" id="emailError"></p>
+                    <input type="email" name="Email" placeholder="Your Email" required maxlength="100" /> <span>*</span>
+                </div>
+                <div class="form-group">
+                    <p class="error-message" id="customerPasswordError"></p>
+                    <div class="password-wrapper">
+                        <input class="passwordInput" type="password" name="CustomerPassword" placeholder="Enter Password" required maxlength="20" /> <span>*</span>
+                        <div class="eye-icon-wrapper">
+                            <i class="fa-solid fa-eye"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <p class="error-message" id="confirmPasswordError"></p>
+                    <div class="password-wrapper">
+                        <input class="passwordInput" type="password" name="ConfirmPassword" placeholder="Confirm Your Password" required maxlength="20" /> <span>*</span>
+                        <div class="eye-icon-wrapper">
+                            <i class="fa-solid fa-eye"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <p class="error-message" id="phoneError"></p>
+                    <input type="tel" name="Phone" placeholder="Your Phone Number" required maxlength="11" /> <span>*</span>
+                </div>
+                <input type="file" name="CustomerCover" accept="image/*" id="CustomerCover" hidden />
+                <button type="submit" class="red-btn">Register</button>
+
+                <div class="other-suggest">
+                    <p>Have already an account? <a href="@Url.Action("Login", "User")"> Login here</a></p>
+                    <p><a href="@Url.Action("GuestLogin", "User")">Continue as guest</a>— no account needed.</p>
+                </div>
+            }
+        </div>
+    </div>
+
+    <div id="registerSuccessfulBox">
+        <div class="icon-wrapper">
+            <i class="fa-solid fa-check"></i>
+        </div>
+        <div class="message">
+            <p>Your account has been successfully created!</p>
+            <p>You can now log in and start exploring our services.</p>
+        </div>
+        <div class="option">
+            <a href="@Url.Action("Login", "User")">Login</a>
+            <a href="@Url.Action("Index", "Restaurant")">Home</a>
+            <a href="javascript:void(0)">Close</a>
+        </div>
+    </div>
+
+</section>
+
+@section Scripts {
+    <script src="~/Scripts/userSection.js"></script>
+}
